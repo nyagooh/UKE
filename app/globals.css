@@ -231,9 +231,9 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .cover__frame {
   position: relative;
   min-height: 100svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  gap: clamp(1.25rem, 3vh, 2rem); /* statement sits directly under the wordmark */
-  padding: 4.75rem var(--pad) clamp(1.25rem, 3vh, 2rem);
+  /* Wordmark, eyebrow, statement and buttons as one group, centred in the screen */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 5.5rem var(--pad) 3.5rem;
   color: var(--butter);
   background: var(--aubergine);
   overflow: hidden;
@@ -256,8 +256,8 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
       rgba(45, 15, 28, .6) 100%);
 }
 .cover__logo {
-  width: min(62vw, 900px);
-  margin: -.75rem 0 0;
+  width: min(54vw, 82vh, 840px); /* capped by height too, so short screens keep the whole group in view */
+  margin: 0 0 clamp(1.5rem, 3.2vh, 2.4rem); /* clears the u's tail */
   /* Optical centring: the wordmark's ink sits ~1.6% left of its box (the u's curl is wider than the e),
      so nudge it right to line up with the centred text below */
   transform: translateX(1.6%);
@@ -268,25 +268,26 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .cover__logo svg { width: 100%; height: auto; display: block; }
 .cover__copy {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: .8rem;
   text-shadow: 0 1px 18px rgba(30, 8, 18, .55);
 }
 .cover__eyebrow {
-  margin: 0;
-  font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; font-weight: 500;
+  margin: 0 0 clamp(.75rem, 1.6vh, 1.1rem);
+  font-size: clamp(.7rem, .6rem + .2vw, .82rem); letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; font-weight: 500;
   color: var(--butter);
 }
 .cover__statement {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.9rem, 1.1rem + 2.2vw, 3.1rem);
+  font-size: clamp(2rem, 1rem + 2.1vw, 3.5rem);
   line-height: 1.02;
   letter-spacing: -.01em;
-  max-width: 22ch;
+  max-width: 24ch;
+  text-wrap: balance;
   color: var(--ivory);
 }
 .cover__statement em { color: var(--butter); }
-.cover__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: .4rem; }
+.cover__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-top: clamp(1.4rem, 3vh, 2rem); }
+.cover__actions .btn { font-size: clamp(.7rem, .62rem + .15vw, .8rem); }
 .cover__actions .btn--ghost { background: rgba(57, 21, 37, .6); border-color: var(--butter); }
 .cover__actions .btn--ghost:hover { background: var(--aubergine); }
 .btn--ghost { border-color: rgba(247, 223, 139, .6); color: var(--butter); backdrop-filter: blur(4px); }
@@ -699,6 +700,11 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .values__grid { grid-template-columns: minmax(0, 1fr); max-width: 24rem; gap: 3rem; }
 }
 
+/* Portrait tablets: more height to spare, so a larger wordmark */
+@media (min-width: 761px) and (orientation: portrait) {
+  .cover__logo { width: min(72vw, 640px); }
+}
+
 @media (max-width: 760px) {
   .nav__links { display: none; }
   .nav__toggle { display: block; }
@@ -708,8 +714,18 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .runhead { display: none; }
 
   .cover__bg img { object-position: 58% 40% !important; }
-  .cover__frame { padding: 5rem 1.1rem 1.25rem; }
-  .cover__logo { width: 94%; }
+  /* Phone: logo, statement and buttons centred as one group in the screen */
+  .cover__frame { padding: 4.5rem 1.25rem 2.5rem; }
+  .cover__logo { width: 94%; margin-bottom: 1.4rem; }
+  .cover__statement { font-size: clamp(1.75rem, .9rem + 4vw, 2.1rem); }
+  .cover__eyebrow { letter-spacing: .22em; padding-left: .22em; } /* balance the trailing letter-space */
+  .cover__actions { flex-direction: column; align-items: stretch; width: min(100%, 17rem); }
+  .cover__actions .btn { justify-content: center; text-align: center; }
+  .cover__bg .pic__frame::after {
+    background:
+      radial-gradient(ellipse 90% 34% at 50% 50%, rgba(45, 15, 28, .55), rgba(45, 15, 28, 0) 90%),
+      linear-gradient(180deg, rgba(57, 21, 37, .7) 0%, rgba(57, 21, 37, .35) 25%, rgba(57, 21, 37, .3) 75%, rgba(45, 15, 28, .65) 100%);
+  }
 
   .spread__cols { grid-template-columns: 1fr; gap: 0; }
   .spread__images { padding-bottom: 6rem; margin-right: -1rem; }
