@@ -817,8 +817,18 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .cover__actions .btn { min-height: 50px; font-size: 1rem; text-shadow: none; }
   /* Second action: outlined, so the yellow button still leads */
   .cover__actions .btn--ghost { background: none; backdrop-filter: none; border-color: rgba(247, 223, 139, .7); }
-  .cover__bg .pic__frame::after {
-    background: linear-gradient(180deg, rgba(57, 21, 37, .72) 0%, rgba(57, 21, 37, .28) 26%, rgba(57, 21, 37, 0) 42%, rgba(45, 15, 28, .55) 62%, rgba(45, 15, 28, .94) 100%);
+  /* The photo is raised so her smile always lands just above the lettering: 24.9rem is the height of
+     the text group, 37.4% places her mouth. It ends before the foot, where the burgundy is solid */
+  .cover__bg { inset: calc(37.4% - 24.9rem - var(--lift)) 0 auto; height: 110%; }
+  .cover__bg img { object-position: 56% 50%; }
+  /* Burgundy: one long, eased fade from the foot, measured like the copy so the text has the same
+     backing on every phone, plus the fade behind the bar */
+  .cover__frame::after {
+    height: auto; inset: 0;
+    background:
+      linear-gradient(0deg, #411a2b calc(25rem + var(--lift) - 47.4%), rgba(60, 24, 40, .86) calc(11rem + var(--lift)), rgba(56, 21, 36, .74) calc(16rem + var(--lift)),
+        rgba(54, 19, 34, .6) calc(19rem + var(--lift)), rgba(55, 20, 35, .4) calc(22rem + var(--lift)), rgba(57, 21, 37, .16) calc(25rem + var(--lift)), rgba(57, 21, 37, 0) calc(29rem + var(--lift))),
+      linear-gradient(180deg, rgba(40, 12, 24, .8), rgba(40, 12, 24, .5) 3.5rem, rgba(40, 12, 24, 0) 8rem);
   }
 
   /* What is Uke: portrait runs off the right-hand edge */
