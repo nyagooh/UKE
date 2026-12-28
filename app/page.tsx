@@ -158,13 +158,13 @@ export default function Home() {
             <Pic
               photo={photos.portrait}
               className="spread__main"
-              sizes="(max-width: 760px) 90vw, 40vw"
+              sizes="(min-width: 761px) 40vw, 90vw"
               caption={<><b>Fig. 01</b> Third space <i>(n.)</i> — a place beyond home and work where we gather, connect and belong.</>}
             />
             <Pic
               photo={photos.table}
               className="spread__inset"
-              sizes="(max-width: 760px) 50vw, 18vw"
+              sizes="(min-width: 761px) 18vw, 50vw"
               caption={<><b>Fig. 02</b> The long table.</>}
             />
           </div>
@@ -213,7 +213,7 @@ export default function Home() {
             <Pic
               photo={photos.together}
               className="together__img"
-              sizes="(max-width: 760px) 90vw, 40vw"
+              sizes="(min-width: 761px) 40vw, 90vw"
               focus="50% 40%"
               caption={<><b>Fig. 03</b> Nairobi. Two friends, one frame.</>}
             />
@@ -223,7 +223,7 @@ export default function Home() {
                 <path id="stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
               </defs>
               <text>
-                <textPath href="#stamp-circle">Joy · Community · Being · Joy · Community · Being ·</textPath>
+                <textPath href="#stamp-circle" textLength="462">Joy · Community · Being · Joy · Community · Being ·</textPath>
               </text>
             </svg>
           </div>
@@ -234,7 +234,7 @@ export default function Home() {
           <div className="becoming__image">
             <Pic
               photo={photos.becoming}
-              sizes="(max-width: 760px) 100vw, 50vw"
+              sizes="(min-width: 761px) 50vw, 100vw"
               focus="50% 60%"
               caption={<><b>Fig. 04</b> She doesn&apos;t have to have it all figured out.</>}
             />
