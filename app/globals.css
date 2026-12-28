@@ -797,6 +797,8 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .mobile-menu__foot, .swipe { display: none; }
 
 @media (max-width: 760px) {
+  :root { --pad: 1.5rem; }
+
   /* Plain grain: blending it with the page makes phones recomposite every frame while scrolling */
   body::after { mix-blend-mode: normal; opacity: .04; }
 
@@ -837,7 +839,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .spread__main .pic__cap, .together__img .pic__cap { padding-right: var(--pad); }
 
   .manifesto { gap: 2.25rem; }
-  .manifesto__words { font-size: clamp(3.44rem, 17.63vw, 6.02rem); }
+  .manifesto__words { font-size: clamp(3.2rem, 16.6vw, 6.02rem); }
   .manifesto__words > span:nth-child(2) { padding-left: 0; }
   .manifesto__words > span:nth-child(3) { padding-left: 0; }
   .manifesto__pull { font-size: 1.59rem; line-height: 1.06; }
