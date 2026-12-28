@@ -573,15 +573,21 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .experiences__head { max-width: 56rem; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
 .experiences__head .label { color: var(--blue); }
 .experiences__head h2 em { color: var(--butter); }
-.experiences__head p:last-child { margin-top: 1.5rem; font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--blue); }
+.experiences__head p:last-child { margin-top: 1.5rem; font-family: var(--serif); font-style: italic; font-size: 1.29rem; color: var(--blue); }
+/* Phone: a swipeable row that bleeds to the screen edges, with the next card peeking in */
 .look {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: clamp(1rem, 2.5vw, 2.5rem);
-  row-gap: clamp(3rem, 6vw, 5rem);
+  display: flex;
+  gap: 1rem;
+  margin-inline: calc(var(--pad) * -1);
+  padding: 32px var(--pad) 1rem; /* top room for the lace, which sits above each photo */
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; /* a swipe at either end never triggers the browser's back gesture */
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
 }
-.look__item:nth-child(3n + 2) { transform: translateY(5rem); }
-.look__item { position: relative; }
+.look::-webkit-scrollbar { display: none; }
+.look__item { position: relative; flex: 0 0 min(78%, 22rem); scroll-snap-align: start; }
 .look__item .pic__frame { aspect-ratio: 4 / 5; }
 /* Lace trim sitting on top of each photograph, outside the image */
 .look__lace {
@@ -597,7 +603,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .experiences__head { position: relative; }
 .experiences { position: relative; overflow: hidden; }
-.look__item:hover .pic__frame img { transform: scale(1.04); }
+@media (hover: hover) { .look__item:hover .pic__frame img { transform: scale(1.04); } }
 .look__meta {
   display: flex; align-items: baseline; gap: 1rem;
   border-top: 1px solid rgba(245, 240, 230, .3);
@@ -606,7 +612,22 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .look__num { font-family: var(--serif); font-style: italic; color: var(--butter); }
 .look__item h3 { color: var(--butter); }
 .look__item p { margin: .6rem 0 0; font-size: .92rem; opacity: .8; max-width: 34ch; }
-.experiences { padding-bottom: calc(clamp(5rem, 10vw, 9rem) + 5rem); }
+@media (min-width: 761px) {
+  .look {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(3rem, 6vw, 5rem) clamp(1rem, 2.5vw, 2.5rem);
+    margin: 0; padding: 0;
+    overflow: visible;
+  }
+  .look__item:nth-child(even) { translate: 0 4rem; }
+  .experiences { padding-bottom: calc(clamp(5rem, 10vw, 9rem) + 5rem); }
+}
+@media (min-width: 1025px) {
+  .look { grid-template-columns: repeat(3, 1fr); }
+  .look__item:nth-child(n) { translate: none; }
+  .look__item:nth-child(3n + 2) { translate: 0 5rem; }
+}
 
 /* ---------- Event ---------- */
 .event {

@@ -300,7 +300,7 @@ export default function Home() {
             {experiences.map((x, i) => (
               <article className="look__item" key={x.title}>
                 <span className="look__lace" aria-hidden="true" />
-                <Pic photo={x.photo} sizes="(max-width: 760px) 90vw, 30vw" focus={x.focus} />
+                <Pic photo={x.photo} sizes="(min-width: 1025px) 30vw, (min-width: 761px) 45vw, 78vw" focus={x.focus} />
                 <div className="look__meta">
                   <span className="look__num">{pad(i + 1)}</span>
                   <h3>{x.title}</h3>
