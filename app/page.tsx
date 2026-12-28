@@ -117,7 +117,7 @@ export default function Home() {
               </p>
               <div className="cover__actions">
                 <a href="#events" className="btn btn--butter">
-                  See our next event
+                  Explore our next event <span aria-hidden="true">↗</span>
                 </a>
                 {links.instagram ? (
                   <a href={links.instagram} className="btn btn--ghost" {...ext}>
