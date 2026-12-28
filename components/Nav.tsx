@@ -24,7 +24,14 @@ export function Nav() {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // Turning a tablet to landscape swaps in the full nav, so close the phone menu.
+    const wide = window.matchMedia("(min-width: 761px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (
@@ -52,6 +59,7 @@ export function Nav() {
         >
           <span />
           <span />
+          <span />
         </button>
       </header>
       <div className="mobile-menu" id="mobile-menu" hidden={!open}>
@@ -60,6 +68,7 @@ export function Nav() {
             {i.label}
           </a>
         ))}
+        <p className="mobile-menu__foot">Kisumu, Kenya</p>
       </div>
     </>
   );
