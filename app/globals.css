@@ -302,27 +302,30 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .btn--ghost:hover { border-color: var(--butter); background: rgba(247, 223, 139, .12); }
 
 @media (min-width: 761px) {
-  .cover__frame { padding: 5.5rem var(--pad) 3.5rem; }
-  .cover__bg img { object-position: 50% 0%; }
-  /* Dark behind the wordmark and the statement, clear across the faces */
-  .cover__bg .pic__frame::after {
-    background:
-      radial-gradient(ellipse 50% 22% at 50% 66%, rgba(45, 15, 28, .6), rgba(45, 15, 28, 0) 85%), /* behind the statement */
-      linear-gradient(180deg,
-        rgba(57, 21, 37, .72) 0%,
-        rgba(57, 21, 37, .3) 30%,
-        rgba(57, 21, 37, .1) 55%,
-        rgba(57, 21, 37, .25) 80%,
-        rgba(45, 15, 28, .6) 100%);
+  .cover__frame {
+    --fs: clamp(2.4rem, min(1.4rem + 2.4vw, 7.4svh), 4rem);           /* headline */
+    --logo: clamp(13rem, min(34vw, 62svh - 9rem), 32rem);             /* width of "uke" */
+    --foot: clamp(2rem, 6svh, 3.5rem);
+    --group: calc(var(--foot) + 2.1 * var(--fs) + .3945 * var(--logo) + 8rem); /* height of the whole text group */
+    --photo: max(66.67vw, 100svh);                                    /* the photo is 3:2 */
+    /* Raise the photo until her smile (58% down it) sits just above "uke", never leaving a gap at the top */
+    --rise: min(0px, 100svh - var(--group) - .5rem - .58 * var(--photo));
+    padding: 5.5rem var(--pad) var(--foot);
   }
-  .cover__logo { width: min(54vw, 82vh, 840px); margin-bottom: clamp(1.5rem, 3.2vh, 2.4rem); }
+  .cover__bg { inset: var(--rise) 0 auto; height: var(--photo); }
+  .cover__bg img { object-position: 50% 50%; }
+  /* Fade behind the bar, and an eased one from the foot that is solid wherever the photo ends */
+  .cover__frame::after {
+    height: auto; inset: 0;
+    background:
+      linear-gradient(0deg, #411a2b max(0px, 100svh - var(--rise) - var(--photo)), rgba(60, 24, 40, .84) calc(.36 * var(--group)), rgba(56, 21, 36, .68) calc(.58 * var(--group)),
+        rgba(54, 19, 34, .46) calc(.76 * var(--group)), rgba(55, 20, 35, .2) calc(.94 * var(--group)), rgba(57, 21, 37, 0) calc(1.2 * var(--group))),
+      linear-gradient(180deg, rgba(40, 12, 24, .8), rgba(40, 12, 24, .5) 3.5rem, rgba(40, 12, 24, 0) 9rem);
+  }
+  .cover__logo { width: var(--logo); margin-bottom: .9rem; }
   .cover__eyebrow { letter-spacing: .32em; padding-left: .32em; }
-  .cover__statement { font-size: clamp(1.72rem, .86rem + 1.81vw, 3.01rem); }
+  .cover__statement { font-size: var(--fs); line-height: 1.05; letter-spacing: -.025em; }
   .cover__actions { flex-flow: row wrap; align-items: center; justify-content: center; width: auto; }
-}
-/* Portrait tablets: more height to spare, so a larger wordmark */
-@media (min-width: 761px) and (orientation: portrait) {
-  .cover__logo { width: min(72vw, 640px); }
 }
 
 /* ---------- Spread: What is Uke ---------- */
