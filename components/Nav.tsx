@@ -62,13 +62,15 @@ export function Nav() {
           <span />
         </button>
       </header>
-      <div className="mobile-menu" id="mobile-menu" hidden={!open}>
-        {[...items, { href: "#join", label: "Join the community" }].map((i) => (
-          <a key={i.href} href={i.href} onClick={() => setOpen(false)}>
-            {i.label}
-          </a>
-        ))}
-        <p className="mobile-menu__foot">Kisumu, Kenya</p>
+      <div className={`mobile-menu${open ? " is-open" : ""}`} id="mobile-menu" inert={!open}>
+        <div className="mobile-menu__shade" onClick={() => setOpen(false)} />
+        <nav className="mobile-menu__sheet" aria-label="Menu">
+          {items.map((i) => (
+            <a key={i.href} href={i.href} onClick={() => setOpen(false)}>
+              {i.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </>
   );

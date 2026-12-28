@@ -83,7 +83,7 @@ a { color: inherit; }
 }
 
 /* Large serif lines outside headings share the light display weight */
-.cover__statement, .manifesto__pull, .together__text, .becoming__belong, .mobile-menu a { font-weight: 300; }
+.cover__statement, .manifesto__pull, .together__text, .becoming__belong { font-weight: 300; }
 
 .visually-hidden {
   position: absolute !important;
@@ -164,7 +164,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   border-bottom: 1px solid rgba(57, 21, 37, .12);
 }
 .nav__logo { width: 84px; color: inherit; display: block; }
-.nav.menu-open { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--butter); }
+.nav.menu-open { background: var(--aubergine); color: var(--butter); padding-block: .7rem; border-bottom: 1px solid rgba(247, 223, 139, .16); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .nav__links { display: none; align-items: center; gap: 2.2rem; }
 @media (min-width: 761px) { .nav__links { display: flex; } }
 .nav__links a {
@@ -213,22 +213,32 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 
 @media (min-width: 761px) { .nav__toggle { display: none; } }
 
-.mobile-menu {
-  position: fixed; inset: 0; z-index: 40;
-  background: var(--aubergine);
-  display: flex; flex-direction: column; justify-content: center;
-  gap: 1.2rem;
-  padding: var(--pad);
+/* Phone menu: the navbar itself opens. The bar keeps its logo and close button in place, and the
+   same links as the desktop bar unfold beneath it on one maroon surface */
+.mobile-menu { position: fixed; inset: 0; z-index: 55; visibility: hidden; transition: visibility 0s .5s; }
+.mobile-menu.is-open { visibility: visible; transition-delay: 0s; }
+.mobile-menu__shade { position: absolute; inset: 0; background: rgba(18, 5, 11, .62); opacity: 0; transition: opacity .5s; }
+.mobile-menu__sheet {
+  position: relative; overflow: hidden auto; max-height: 100%;
+  display: flex; flex-direction: column;
+  padding: calc(67px + 1.1rem) var(--pad) 1.6rem; /* 67px is the bar */
+  background: var(--aubergine); color: var(--ivory);
+  clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--ease);
 }
-.mobile-menu[hidden] { display: none; }
-.mobile-menu a {
-  font-family: var(--serif);
-  font-size: clamp(2.15rem, 8.6vw, 3.44rem);
-  color: var(--butter);
+.mobile-menu.is-open .mobile-menu__shade { opacity: 1; }
+.mobile-menu.is-open .mobile-menu__sheet { clip-path: inset(0); }
+.mobile-menu__sheet a {
+  padding: .7rem 0;
+  font-family: var(--serif); font-weight: 350; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em;
   text-decoration: none;
-  line-height: 1.1;
+  opacity: 0; translate: 0 10px;
+  transition: opacity .45s var(--ease), translate .45s var(--ease), color .2s;
 }
-.mobile-menu a:nth-child(even) { font-style: italic; color: var(--blue); }
+.mobile-menu.is-open a { opacity: 1; translate: none; transition-delay: .14s, .14s, 0s; }
+.mobile-menu.is-open a:nth-of-type(2) { transition-delay: .2s, .2s, 0s; }
+.mobile-menu.is-open a:nth-of-type(3) { transition-delay: .26s, .26s, 0s; }
+.mobile-menu__sheet a:active { color: var(--butter); }
+@media (min-width: 761px) { .mobile-menu { display: none; } }
 
 /* ---------- Cover: full-bleed photo, wordmark up top, editorial statement at the foot ---------- */
 .cover { padding: 0; background: var(--aubergine); }
@@ -794,7 +804,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
    Art direction for small screens only: a magazine cover, bigger type,
    tighter rhythm, photographs that run to the edge of the page.
    ========================================================= */
-.mobile-menu__foot, .swipe { display: none; }
+.swipe { display: none; }
 
 @media (max-width: 760px) {
   :root { --pad: 1.5rem; }
@@ -805,22 +815,10 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   section { padding-block: 4.5rem; }
   .label { margin-bottom: 1.1rem; }
 
-  /* Menu: a contents page */
-  .mobile-menu { counter-reset: item; gap: 0; padding: 6rem var(--pad) 5rem; justify-content: center; }
-  .mobile-menu a {
-    counter-increment: item;
-    display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline;
-    padding: 1.15rem 0; font-size: clamp(1.81rem, 9.03vw, 2.58rem); line-height: 1;
-    border-bottom: 1px solid rgba(247, 223, 139, .22);
-  }
-  .mobile-menu a::before { content: "0" counter(item); font: italic 1rem/1 var(--serif); color: var(--blue); }
-  .mobile-menu__foot {
-    display: block; position: absolute; left: var(--pad); bottom: 2rem; margin: 0;
-    font-size: .68rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); opacity: .7;
-  }
-
   /* Cover: masthead at the head, her face clear in the middle, cover line at the foot */
-  .cover__frame { justify-content: space-between; align-items: stretch; padding: 5.25rem var(--pad) 1.75rem; gap: 7rem; }
+  .cover__frame {
+    justify-content: space-between; align-items: stretch; padding: 5.25rem var(--pad) 1.75rem; gap: 7rem;
+  }
   .cover__logo { width: 100%; margin: 0; transform: none; }
   .cover__copy { align-items: flex-start; text-align: left; }
   .cover__eyebrow { padding-left: 0; font-size: .66rem; letter-spacing: .2em; margin-bottom: .9rem; }
@@ -901,7 +899,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 @keyframes rise { from { opacity: 0; translate: 0 26px; } }
 @keyframes settle { from { scale: 1.12; } }
 @keyframes drift { to { translate: 0 12%; } }
-@keyframes menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes parallax { from { translate: 0 -6%; } to { translate: 0 6%; } }
 @keyframes swipe-line { to { transform: scaleX(1); } }
 @keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
@@ -936,14 +933,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
       .swipe__line::before { animation: swipe-line linear both; animation-timeline: --swipe; }
     }
   }
-
-  /* Phone menu: the panel drops down, then the links follow */
-  .mobile-menu { animation: menu-open .5s var(--ease) both; }
-  .mobile-menu a { animation: rise .6s var(--ease) both; }
-  .mobile-menu a:nth-child(1) { animation-delay: .12s; }
-  .mobile-menu a:nth-child(2) { animation-delay: .19s; }
-  .mobile-menu a:nth-child(3) { animation-delay: .26s; }
-  .mobile-menu a:nth-child(4) { animation-delay: .33s; }
 
   .becoming__swirl { transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; }
 
