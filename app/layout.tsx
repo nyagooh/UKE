@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { DM_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { seo, siteUrl } from "@/lib/site";
 
-const serif = Instrument_Serif({
+// Variable font: the "opsz" axis gives headlines the fine display cut and small text a sturdier one.
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-serif",
 });
 

@@ -24,7 +24,14 @@ export function Nav() {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // Turning a tablet to landscape swaps in the full nav, so close the phone menu.
+    const wide = window.matchMedia("(min-width: 761px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (
@@ -52,14 +59,18 @@ export function Nav() {
         >
           <span />
           <span />
+          <span />
         </button>
       </header>
-      <div className="mobile-menu" id="mobile-menu" hidden={!open}>
-        {[...items, { href: "#join", label: "Join the community" }].map((i) => (
-          <a key={i.href} href={i.href} onClick={() => setOpen(false)}>
-            {i.label}
-          </a>
-        ))}
+      <div className={`mobile-menu${open ? " is-open" : ""}`} id="mobile-menu" inert={!open}>
+        <div className="mobile-menu__shade" onClick={() => setOpen(false)} />
+        <nav className="mobile-menu__sheet" aria-label="Menu">
+          {items.map((i) => (
+            <a key={i.href} href={i.href} onClick={() => setOpen(false)}>
+              {i.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </>
   );

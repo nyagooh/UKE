@@ -3,6 +3,7 @@ import { Logo } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { Pic } from "@/components/Pic";
 import { Reveal } from "@/components/Reveal";
+import { SwipeCue } from "@/components/SwipeCue";
 import { Swirl } from "@/components/Swirl";
 import { photoCredits, photos, type Photo } from "@/lib/photos";
 import { links, nextEvent, seo, siteUrl } from "@/lib/site";
@@ -104,7 +105,7 @@ export default function Home() {
         {/* ============ COVER ============ */}
         <section className="cover">
           <div className="cover__frame">
-            <Pic photo={photos.cover} className="cover__bg" sizes="100vw" priority focus="50% 0%" />
+            <Pic photo={photos.cover} className="cover__bg" sizes="(min-width: 761px) 100vw, 180vw" priority />
             <h1 className="cover__logo">
               <span className="visually-hidden">Uke: a women-centred social collective in Kisumu, Kenya</span>
               <Logo />
@@ -116,7 +117,7 @@ export default function Home() {
               </p>
               <div className="cover__actions">
                 <a href="#events" className="btn btn--butter">
-                  See our next event
+                  Explore our next event <span aria-hidden="true">↗</span>
                 </a>
                 {links.instagram ? (
                   <a href={links.instagram} className="btn btn--ghost" {...ext}>
@@ -129,6 +130,11 @@ export default function Home() {
                 )}
               </div>
             </div>
+            <a href="#about" className="cover__down" aria-label="Scroll to What is Uke?">
+              <svg viewBox="0 0 16 22" aria-hidden="true">
+                <path d="M8 1v19M2 14.5 8 20.5l6-6" fill="none" stroke="currentColor" strokeWidth="1.25" />
+              </svg>
+            </a>
           </div>
         </section>
 
@@ -158,13 +164,13 @@ export default function Home() {
             <Pic
               photo={photos.portrait}
               className="spread__main"
-              sizes="(max-width: 760px) 90vw, 40vw"
+              sizes="(min-width: 761px) 40vw, 90vw"
               caption={<><b>Fig. 01</b> Third space <i>(n.)</i> — a place beyond home and work where we gather, connect and belong.</>}
             />
             <Pic
               photo={photos.table}
               className="spread__inset"
-              sizes="(max-width: 760px) 50vw, 18vw"
+              sizes="(min-width: 761px) 18vw, 50vw"
               caption={<><b>Fig. 02</b> The long table.</>}
             />
           </div>
@@ -213,7 +219,7 @@ export default function Home() {
             <Pic
               photo={photos.together}
               className="together__img"
-              sizes="(max-width: 760px) 90vw, 40vw"
+              sizes="(min-width: 761px) 40vw, 90vw"
               focus="50% 40%"
               caption={<><b>Fig. 03</b> Nairobi. Two friends, one frame.</>}
             />
@@ -223,7 +229,7 @@ export default function Home() {
                 <path id="stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
               </defs>
               <text>
-                <textPath href="#stamp-circle">Joy · Community · Being · Joy · Community · Being ·</textPath>
+                <textPath href="#stamp-circle" textLength="462">Joy · Community · Being · Joy · Community · Being ·</textPath>
               </text>
             </svg>
           </div>
@@ -234,7 +240,7 @@ export default function Home() {
           <div className="becoming__image">
             <Pic
               photo={photos.becoming}
-              sizes="(max-width: 760px) 100vw, 50vw"
+              sizes="(min-width: 761px) 50vw, 100vw"
               focus="50% 60%"
               caption={<><b>Fig. 04</b> She doesn&apos;t have to have it all figured out.</>}
             />
@@ -296,11 +302,12 @@ export default function Home() {
             </h2>
             <p>There&apos;s room for all of it, across Kisumu and the Lake Region.</p>
           </div>
+          <SwipeCue total={experiences.length} />
           <div className="look">
             {experiences.map((x, i) => (
               <article className="look__item" key={x.title}>
                 <span className="look__lace" aria-hidden="true" />
-                <Pic photo={x.photo} sizes="(max-width: 760px) 90vw, 30vw" focus={x.focus} />
+                <Pic photo={x.photo} sizes="(min-width: 1025px) 30vw, (min-width: 761px) 45vw, 78vw" focus={x.focus} />
                 <div className="look__meta">
                   <span className="look__num">{pad(i + 1)}</span>
                   <h3>{x.title}</h3>
@@ -316,7 +323,7 @@ export default function Home() {
           <Pic
             photo={eventPhoto}
             className="event__img"
-            sizes="(max-width: 760px) 90vw, 45vw"
+            sizes="(min-width: 761px) 45vw, 90vw"
             caption={nextEvent.image ? undefined : <><b>Plate</b> Still life with flowers, 1663–65.</>}
           />
           <div className="event__body">
@@ -364,7 +371,7 @@ export default function Home() {
         {/* ============ JOIN ============ */}
         <section className="join" id="join">
           <div className="join__box">
-            <Pic photo={photos.gathering} className="join__img join__img--left" sizes="(max-width: 760px) 50vw, 25vw" focus="50% 30%" />
+            <Pic photo={photos.gathering} className="join__img join__img--left" sizes="(min-width: 761px) 35vw, 90vw" focus="50% 30%" />
             <div className="join__body">
               <p className="join__masthead">The Uke List</p>
               <h2>
@@ -375,7 +382,7 @@ export default function Home() {
               </p>
               <JoinForm />
             </div>
-            <Pic photo={photos.portrait} className="join__img join__img--right" sizes="(max-width: 760px) 50vw, 25vw" focus="50% 30%" />
+            <Pic photo={photos.portrait} className="join__img join__img--right" sizes="(min-width: 761px) 25vw, 50vw" focus="50% 30%" />
           </div>
         </section>
       </main>
