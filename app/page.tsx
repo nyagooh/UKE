@@ -130,6 +130,11 @@ export default function Home() {
                 )}
               </div>
             </div>
+            <a href="#about" className="cover__down" aria-label="Scroll to What is Uke?">
+              <svg viewBox="0 0 16 22" aria-hidden="true">
+                <path d="M8 1v19M2 14.5 8 20.5l6-6" fill="none" stroke="currentColor" strokeWidth="1.25" />
+              </svg>
+            </a>
           </div>
         </section>
 

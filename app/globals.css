@@ -794,7 +794,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
    Art direction for small screens only: a magazine cover, bigger type,
    tighter rhythm, photographs that run to the edge of the page.
    ========================================================= */
-.swipe { display: none; }
+.swipe, .cover__down { display: none; }
 
 @media (max-width: 760px) {
   :root { --pad: 1.5rem; }
@@ -815,6 +815,8 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .cover__statement { font-size: clamp(2.25rem, 9.9vw, 2.5rem); line-height: 1.06; letter-spacing: -.02em; max-width: 7.7em; /* holds the three-line break */ }
   .cover__actions { width: 100%; gap: .625rem; margin-top: 1.4rem; }
   .cover__actions .btn { min-height: 50px; font-size: 1rem; text-shadow: none; }
+  .cover__down { position: absolute; left: 50%; bottom: 0; margin-left: -22px; width: 44px; height: 40px; display: grid; place-items: center; color: var(--butter); }
+  .cover__down svg { width: 12px; height: 17px; }
   /* Second action: outlined, so the yellow button still leads */
   .cover__actions .btn--ghost { background: none; backdrop-filter: none; border-color: rgba(247, 223, 139, .7); }
   /* The photo is raised so her smile always lands just above the lettering: 24.9rem is the height of
@@ -902,6 +904,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 @keyframes drift { to { translate: 0 12%; } }
 @keyframes parallax { from { translate: 0 -6%; } to { translate: 0 6%; } }
 @keyframes swipe-line { to { transform: scaleX(1); } }
+@keyframes nudge-down { to { translate: 0 5px; } }
 @keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -934,6 +937,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
     }
   }
 
+  .cover__down svg { animation: nudge-down 1.8s ease-in-out infinite alternate; }
   .becoming__swirl { transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; }
 
   /* Reveal on scroll: components/Reveal.tsx adds .reveal, then .is-in. --i staggers siblings */
