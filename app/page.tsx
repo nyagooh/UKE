@@ -3,6 +3,7 @@ import { Logo } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { Pic } from "@/components/Pic";
 import { Reveal } from "@/components/Reveal";
+import { SwipeCue } from "@/components/SwipeCue";
 import { Swirl } from "@/components/Swirl";
 import { photoCredits, photos, type Photo } from "@/lib/photos";
 import { links, nextEvent, seo, siteUrl } from "@/lib/site";
@@ -296,6 +297,7 @@ export default function Home() {
             </h2>
             <p>There&apos;s room for all of it, across Kisumu and the Lake Region.</p>
           </div>
+          <SwipeCue total={experiences.length} />
           <div className="look">
             {experiences.map((x, i) => (
               <article className="look__item" key={x.title}>
