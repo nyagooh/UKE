@@ -316,7 +316,7 @@ export default function Home() {
           <Pic
             photo={eventPhoto}
             className="event__img"
-            sizes="(max-width: 760px) 90vw, 45vw"
+            sizes="(min-width: 761px) 45vw, 90vw"
             caption={nextEvent.image ? undefined : <><b>Plate</b> Still life with flowers, 1663–65.</>}
           />
           <div className="event__body">
@@ -364,7 +364,7 @@ export default function Home() {
         {/* ============ JOIN ============ */}
         <section className="join" id="join">
           <div className="join__box">
-            <Pic photo={photos.gathering} className="join__img join__img--left" sizes="(max-width: 760px) 50vw, 25vw" focus="50% 30%" />
+            <Pic photo={photos.gathering} className="join__img join__img--left" sizes="(min-width: 761px) 35vw, 90vw" focus="50% 30%" />
             <div className="join__body">
               <p className="join__masthead">The Uke List</p>
               <h2>
@@ -375,7 +375,7 @@ export default function Home() {
               </p>
               <JoinForm />
             </div>
-            <Pic photo={photos.portrait} className="join__img join__img--right" sizes="(max-width: 760px) 50vw, 25vw" focus="50% 30%" />
+            <Pic photo={photos.portrait} className="join__img join__img--right" sizes="(min-width: 761px) 25vw, 50vw" focus="50% 30%" />
           </div>
         </section>
       </main>
