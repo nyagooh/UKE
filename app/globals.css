@@ -108,14 +108,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .pic { margin: 0; position: relative; }
 .pic__frame { position: relative; overflow: hidden; background: var(--sand); height: 100%; }
 .pic__frame img { object-fit: cover; transition: transform 1.6s var(--ease), scale 1.8s var(--ease); }
-.pic__cap {
-  font-size: .78rem;
-  line-height: 1.45;
-  margin-top: .8rem;
-  max-width: 38ch;
-}
-.pic__cap b { font-weight: 500; letter-spacing: .18em; text-transform: uppercase; font-size: .66rem; margin-right: .6em; }
-.pic__cap i { font-family: var(--serif); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -355,7 +347,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .spread__images { position: relative; padding-bottom: 6rem; margin-right: -1rem; }
 .spread__main .pic__frame { aspect-ratio: 4 / 5.4; }
-.spread__main .pic__cap { margin-left: 52%; }
 .spread__inset {
   position: absolute;
   left: -1rem;
@@ -367,13 +358,11 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 @media (min-width: 761px) {
   .spread__cols { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .spread__images { width: 100%; max-width: 34rem; margin: 0 0 0 auto; padding-bottom: 8rem; }
-  .spread__main .pic__cap { margin-left: calc(34% + 1.5rem); }
   .spread__inset { left: -12%; width: 46%; }
 }
 @media (min-width: 1025px) {
   .spread { grid-template-columns: 1.15fr 1fr; }
   .spread__images { max-width: none; }
-  .spread__main .pic__cap { margin-left: 34%; }
   .spread__inset { left: -18%; }
 }
 
@@ -452,7 +441,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .together__collage { position: relative; padding: 1rem 0 3rem 1.5rem; isolation: isolate; }
 .together__img { max-width: 30rem; margin-left: auto; }
 .together__img .pic__frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
-.together__img .pic__cap { text-align: right; padding-left: 40%; }
 .together__inset {
   position: absolute; left: 0; bottom: 0; width: 38%; max-width: 13rem;
   border: 8px solid var(--ivory); box-shadow: 0 18px 40px rgba(57, 21, 37, .18);
@@ -469,7 +457,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 @media (min-width: 761px) {
   .together { grid-template-columns: 1fr 1fr; }
   .together__collage { padding: 2rem 0 4rem 3rem; }
-  .together__img .pic__cap { padding-left: 0; }
   .together__stamp { left: 12%; top: 3rem; width: 8.5rem; height: 8.5rem; }
 }
 
@@ -486,15 +473,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .becoming__image .pic { position: absolute; inset: 0; }
 .becoming__image .pic__frame { height: 100%; }
-.becoming__image .pic__cap {
-  position: absolute;
-  left: 1.25rem; bottom: 1.25rem;
-  margin: 0;
-  color: var(--ivory);
-  background: rgba(57, 21, 37, .55);
-  padding: .5rem .9rem;
-  backdrop-filter: blur(4px);
-}
 .becoming__body { padding: clamp(3.5rem, 7vw, 6rem) var(--pad); }
 .becoming__body h2 { margin-bottom: 1.25rem; max-width: 14ch; font-size: clamp(2.06rem, 1.29rem + 2.41vw, 3.61rem); }
 .becoming__body h2 em { color: var(--ivory); }
@@ -849,7 +827,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .spread__lede { font-size: clamp(2.02rem, 9.12vw, 2.75rem); line-height: .98; margin-bottom: 2rem; }
   .spread__images { margin-right: calc(var(--pad) * -1); }
   .spread__inset { left: 0; }
-  .spread__main .pic__cap, .together__img .pic__cap { padding-right: var(--pad); }
 
   .manifesto { gap: 2.25rem; }
   .manifesto__words { font-size: clamp(3.2rem, 16.6vw, 6.02rem); }
@@ -863,7 +840,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 
   /* Becoming: tall plate, with the page sliding up over its foot */
   .becoming__image { aspect-ratio: 4 / 5.2; }
-  .becoming__image .pic__cap { bottom: 3.25rem; }
   .becoming__body { position: relative; margin-top: -2.25rem; border-radius: 2.25rem 2.25rem 0 0; background: var(--blue); padding-top: 3.25rem; }
   .becoming__body h2 { font-size: clamp(2.41rem, 11.18vw, 3.44rem); }
   .becoming__list li { font-size: 1.07rem; line-height: 1.15; padding-block: 1rem; }

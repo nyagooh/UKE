@@ -165,13 +165,11 @@ export default function Home() {
               photo={photos.portrait}
               className="spread__main"
               sizes="(min-width: 761px) 40vw, 90vw"
-              caption={<><b>Fig. 01</b> Third space <i>(n.)</i> — a place beyond home and work where we gather, connect and belong.</>}
             />
             <Pic
               photo={photos.table}
               className="spread__inset"
               sizes="(min-width: 761px) 18vw, 50vw"
-              caption={<><b>Fig. 02</b> The long table.</>}
             />
           </div>
         </section>
@@ -221,7 +219,6 @@ export default function Home() {
               className="together__img"
               sizes="(min-width: 761px) 40vw, 90vw"
               focus="50% 40%"
-              caption={<><b>Fig. 03</b> Nairobi. Two friends, one frame.</>}
             />
             <Pic photo={photos.table} className="together__inset" sizes="200px" focus="50% 60%" />
             <svg className="together__stamp" viewBox="0 0 200 200" aria-hidden="true">
@@ -242,7 +239,6 @@ export default function Home() {
               photo={photos.becoming}
               sizes="(min-width: 761px) 50vw, 100vw"
               focus="50% 60%"
-              caption={<><b>Fig. 04</b> She doesn&apos;t have to have it all figured out.</>}
             />
           </div>
           <div className="becoming__body">
@@ -324,7 +320,6 @@ export default function Home() {
             photo={eventPhoto}
             className="event__img"
             sizes="(min-width: 761px) 45vw, 90vw"
-            caption={nextEvent.image ? undefined : <><b>Plate</b> Still life with flowers, 1663–65.</>}
           />
           <div className="event__body">
             <p className="label">Next gathering</p>
