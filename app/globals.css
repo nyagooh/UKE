@@ -891,14 +891,92 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .join__body h2 { font-size: clamp(3.1rem, 15.48vw, 4.3rem); }
 }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-.look__item.reveal.is-in:nth-child(3n + 2) { transform: translateY(5rem); }
+/* =========================================================
+   MOTION
+   Everything sits inside no-preference, so visitors who ask their
+   device for less motion get a still page.
+   ========================================================= */
+@keyframes rise { from { opacity: 0; translate: 0 26px; } }
+@keyframes settle { from { scale: 1.12; } }
+@keyframes drift { to { translate: 0 12%; } }
+@keyframes menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes parallax { from { translate: 0 -6%; } to { translate: 0 6%; } }
+@keyframes swipe-line { to { transform: scaleX(1); } }
+@keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: the photo settles while the wordmark, line and buttons rise in turn */
+  .cover__bg img { animation: settle 2.6s var(--ease) both; }
+  .cover__logo, .cover__copy > * { animation: rise 1.1s var(--ease) both; }
+  .cover__logo { animation-delay: .1s; }
+  .cover__eyebrow { animation-delay: .3s; }
+  .cover__statement { animation-delay: .42s; }
+  .cover__actions { animation-delay: .56s; }
+
+  /* The cover photo scrolls a little slower than the page, where supported */
+  @supports (animation-timeline: scroll()) {
+    .cover__bg img {
+      animation: settle 2.6s var(--ease) both, drift linear both;
+      animation-timeline: auto, scroll();
+      animation-range: normal, 0 100svh;
+    }
+  }
+
+  /* Phone: photographs move gently inside their frames, swipe line fills */
+  @media (max-width: 760px) {
+    @supports (animation-timeline: view()) {
+      .spread__main img, .together__img img, .becoming__image img, .event__img img, .join__img img {
+        animation: parallax linear both; animation-timeline: view();
+      }
+      .reveal.is-in :is(.spread__main, .together__img) img, .becoming__image.reveal.is-in img, .event__img.reveal.is-in img, .join__box.reveal.is-in img { scale: 1.14; }
+      .experiences { timeline-scope: --swipe; }
+      .look { scroll-timeline: --swipe x; }
+      .swipe__line::before { animation: swipe-line linear both; animation-timeline: --swipe; }
+    }
+  }
+
+  /* Phone menu: the panel drops down, then the links follow */
+  .mobile-menu { animation: menu-open .5s var(--ease) both; }
+  .mobile-menu a { animation: rise .6s var(--ease) both; }
+  .mobile-menu a:nth-child(1) { animation-delay: .12s; }
+  .mobile-menu a:nth-child(2) { animation-delay: .19s; }
+  .mobile-menu a:nth-child(3) { animation-delay: .26s; }
+  .mobile-menu a:nth-child(4) { animation-delay: .33s; }
+
+  .becoming__swirl { transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; }
+
+  /* Reveal on scroll: components/Reveal.tsx adds .reveal, then .is-in. --i staggers siblings */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  .becoming__list li.reveal { transition: opacity .9s var(--ease) calc(var(--i) * 90ms), transform .9s var(--ease) calc(var(--i) * 90ms), padding .4s var(--ease), color .3s; }
+
+  /* Photographs unveil from the top as they ease back to size */
+  .reveal .pic__frame { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  .reveal.is-in .pic__frame { clip-path: inset(0); }
+  .reveal .pic__frame img { scale: 1.15; }
+  .reveal.is-in .pic__frame img { scale: 1; }
+  .reveal .spread__inset .pic__frame, .reveal .together__inset .pic__frame { transition-delay: .35s; }
+  .spread__images.reveal.is-in .spread__inset .pic__frame { clip-path: inset(-10px); } /* keep its ivory border */
+
+  /* Joy. Community. Being. slide in line by line, and the photo pills open up */
+  .manifesto__words.reveal { opacity: 1; transform: none; }
+  .manifesto__words.reveal > span { opacity: 0; transform: translateX(-12%); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+  .manifesto__words.reveal > span:nth-child(2) { transform: translateX(12%); transition-delay: .14s; }
+  .manifesto__words.reveal > span:nth-child(3) { transition-delay: .28s; }
+  .manifesto__words.reveal.is-in > span { opacity: 1; transform: none; }
+  .manifesto__words.reveal .pic__frame { clip-path: none; }
+  /* (clipped rather than zero-width: a zero-width photo never lazy-loads) */
+  .manifesto__words.reveal .inline-pic { clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 1.2s var(--ease) .45s; }
+  .manifesto__words.reveal.is-in .inline-pic { clip-path: inset(0 round 999px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .becoming__list li, .pic__frame img { transition: none; }
   .together__stamp { animation: none; }
 }
