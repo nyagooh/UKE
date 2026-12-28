@@ -805,20 +805,21 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   section { padding-block: 4.5rem; }
   .label { margin-bottom: 1.1rem; }
 
-  /* Cover: masthead at the head, her face clear in the middle, cover line at the foot */
+  /* Cover: her face, then the centred cover line and two stacked actions at the foot.
+     The top padding keeps her face clear when the screen is short. */
   .cover__frame {
-    justify-content: space-between; align-items: stretch; padding: 5.25rem var(--pad) 1.75rem; gap: 7rem;
+    --lift: clamp(0rem, (100svh - 36rem) * .45, 7rem); /* raises the copy off the foot, more on taller screens */
+    align-items: stretch; padding: 13.5rem var(--pad) calc(2.5rem + var(--lift));
   }
-  .cover__logo { width: 100%; margin: 0; transform: none; }
-  .cover__copy { align-items: flex-start; text-align: left; }
-  .cover__eyebrow { padding-left: 0; font-size: .66rem; letter-spacing: .2em; margin-bottom: .9rem; }
-  .cover__statement { font-size: clamp(2.15rem, 10.32vw, 3.01rem); line-height: .94; letter-spacing: -.02em; max-width: none; }
-  .cover__actions { flex-flow: row wrap; width: 100%; gap: .6rem; margin-top: 1.5rem; }
-  .cover__actions .btn { flex: 1 1 auto; padding-inline: .9em; font-size: .92rem; white-space: nowrap; text-shadow: none; }
+  .cover__eyebrow { font-size: clamp(.625rem, 2.75vw, .6875rem); letter-spacing: .2em; padding-left: .2em; margin-bottom: .45rem; }
+  .cover__statement { font-size: clamp(2.25rem, 9.9vw, 2.5rem); line-height: 1.06; letter-spacing: -.02em; max-width: 7.7em; /* holds the three-line break */ }
+  .cover__actions { width: 100%; gap: .625rem; margin-top: 1.4rem; }
+  .cover__actions .btn { min-height: 50px; font-size: 1rem; text-shadow: none; }
+  /* Second action: outlined, so the yellow button still leads */
+  .cover__actions .btn--ghost { background: none; backdrop-filter: none; border-color: rgba(247, 223, 139, .7); }
   .cover__bg .pic__frame::after {
     background: linear-gradient(180deg, rgba(57, 21, 37, .72) 0%, rgba(57, 21, 37, .28) 26%, rgba(57, 21, 37, 0) 42%, rgba(45, 15, 28, .55) 62%, rgba(45, 15, 28, .94) 100%);
   }
-
 
   /* What is Uke: portrait runs off the right-hand edge */
   .spread__lede { font-size: clamp(2.02rem, 9.12vw, 2.75rem); line-height: .98; margin-bottom: 2rem; }
