@@ -104,7 +104,7 @@ export default function Home() {
         {/* ============ COVER ============ */}
         <section className="cover">
           <div className="cover__frame">
-            <Pic photo={photos.cover} className="cover__bg" sizes="100vw" priority focus="50% 0%" />
+            <Pic photo={photos.cover} className="cover__bg" sizes="100vw" priority />
             <h1 className="cover__logo">
               <span className="visually-hidden">Uke: a women-centred social collective in Kisumu, Kenya</span>
               <Logo />

@@ -247,7 +247,7 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   min-height: 100svh;
   /* Wordmark, eyebrow, statement and buttons as one group, centred in the screen */
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 5.5rem var(--pad) 3.5rem;
+  padding: 4.5rem 1.25rem 2.5rem;
   color: var(--butter);
   background: var(--aubergine);
   overflow: hidden;
@@ -255,23 +255,18 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .cover__bg { position: absolute; inset: 0; z-index: -1; }
 .cover__bg .pic__frame { height: 100%; }
-.cover__bg img { filter: saturate(1.12) contrast(1.03); }
-/* Directional aubergine: dark behind the wordmark and the statement, clear across the faces */
+.cover__bg img { filter: saturate(1.12) contrast(1.03); object-position: 58% 40%; }
+/* Aubergine wash: keeps the centred wordmark and statement readable over the photo */
 .cover__bg .pic__frame::after {
   content: "";
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 50% 22% at 50% 66%, rgba(45, 15, 28, .6), rgba(45, 15, 28, 0) 85%), /* behind the statement */
-    linear-gradient(180deg,
-      rgba(57, 21, 37, .72) 0%,
-      rgba(57, 21, 37, .3) 30%,
-      rgba(57, 21, 37, .1) 55%,
-      rgba(57, 21, 37, .25) 80%,
-      rgba(45, 15, 28, .6) 100%);
+    radial-gradient(ellipse 90% 34% at 50% 50%, rgba(45, 15, 28, .55), rgba(45, 15, 28, 0) 90%),
+    linear-gradient(180deg, rgba(57, 21, 37, .7) 0%, rgba(57, 21, 37, .35) 25%, rgba(57, 21, 37, .3) 75%, rgba(45, 15, 28, .65) 100%);
 }
 .cover__logo {
-  width: min(54vw, 82vh, 840px); /* capped by height too, so short screens keep the whole group in view */
-  margin: 0 0 clamp(1.5rem, 3.2vh, 2.4rem); /* clears the u's tail */
+  width: min(94%, 82vh); /* capped by height too, so short screens keep the whole group in view */
+  margin: 0 0 1.4rem; /* clears the u's tail */
   /* Optical centring: the wordmark's ink sits ~1.6% left of its box (the u's curl is wider than the e),
      so nudge it right to line up with the centred text below */
   transform: translateX(1.6%);
@@ -286,13 +281,13 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .cover__eyebrow {
   margin: 0 0 clamp(.75rem, 1.6vh, 1.1rem);
-  font-size: clamp(.7rem, .6rem + .2vw, .82rem); letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; font-weight: 500;
+  font-size: clamp(.7rem, .6rem + .2vw, .82rem); letter-spacing: .22em; padding-left: .22em; /* balances the trailing letter-space */ text-transform: uppercase; font-weight: 500;
   color: var(--butter);
 }
 .cover__statement {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2rem, 1rem + 2.1vw, 3.5rem);
+  font-size: clamp(1.5rem, .77rem + 3.44vw, 1.81rem);
   line-height: 1.02;
   letter-spacing: -.01em;
   max-width: 24ch;
@@ -300,12 +295,35 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   color: var(--ivory);
 }
 .cover__statement em { color: var(--butter); }
-.cover__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-top: clamp(1.4rem, 3vh, 2rem); }
-.cover__actions .btn { font-size: clamp(.7rem, .62rem + .15vw, .8rem); }
+.cover__actions { display: flex; flex-direction: column; align-items: stretch; width: min(100%, 17rem); gap: .85rem; margin-top: clamp(1.4rem, 3vh, 2rem); }
 .cover__actions .btn--ghost { background: rgba(57, 21, 37, .6); border-color: var(--butter); }
 .cover__actions .btn--ghost:hover { background: var(--aubergine); }
 .btn--ghost { border-color: rgba(247, 223, 139, .6); color: var(--butter); backdrop-filter: blur(4px); }
 .btn--ghost:hover { border-color: var(--butter); background: rgba(247, 223, 139, .12); }
+
+@media (min-width: 761px) {
+  .cover__frame { padding: 5.5rem var(--pad) 3.5rem; }
+  .cover__bg img { object-position: 50% 0%; }
+  /* Dark behind the wordmark and the statement, clear across the faces */
+  .cover__bg .pic__frame::after {
+    background:
+      radial-gradient(ellipse 50% 22% at 50% 66%, rgba(45, 15, 28, .6), rgba(45, 15, 28, 0) 85%), /* behind the statement */
+      linear-gradient(180deg,
+        rgba(57, 21, 37, .72) 0%,
+        rgba(57, 21, 37, .3) 30%,
+        rgba(57, 21, 37, .1) 55%,
+        rgba(57, 21, 37, .25) 80%,
+        rgba(45, 15, 28, .6) 100%);
+  }
+  .cover__logo { width: min(54vw, 82vh, 840px); margin-bottom: clamp(1.5rem, 3.2vh, 2.4rem); }
+  .cover__eyebrow { letter-spacing: .32em; padding-left: .32em; }
+  .cover__statement { font-size: clamp(1.72rem, .86rem + 1.81vw, 3.01rem); }
+  .cover__actions { flex-flow: row wrap; align-items: center; justify-content: center; width: auto; }
+}
+/* Portrait tablets: more height to spare, so a larger wordmark */
+@media (min-width: 761px) and (orientation: portrait) {
+  .cover__logo { width: min(72vw, 640px); }
+}
 
 /* ---------- Spread: What is Uke ---------- */
 .spread {
