@@ -808,6 +808,15 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   section { padding-block: 4.5rem; }
   .label { margin-bottom: 1.1rem; }
 
+  /* Bar: solid maroon once the page moves. The shadow carries the colour above the bar, so no page
+     shows over it while the phone's address bar slides away or the page bounces */
+  .nav { transition-duration: .2s; }
+  .nav.is-scrolled {
+    background: var(--aubergine); color: var(--butter); border-bottom-color: rgba(247, 223, 139, .16);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .nav.is-scrolled, .nav.menu-open { box-shadow: 0 -4rem 0 var(--aubergine); }
+
   /* Cover: her face, then the centred cover line and two stacked actions at the foot.
      The top padding keeps her face clear when the screen is short. */
   .cover__frame {
