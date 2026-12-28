@@ -975,6 +975,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .becoming__list li, .pic__frame img { transition: none; }
+  .btn, .becoming__list li, .pic__frame img, .mobile-menu, .mobile-menu * { transition: none; }
   .together__stamp { animation: none; }
 }
