@@ -55,7 +55,7 @@ export default function Home() {
     : photos.stillLife;
 
   // Structured data: tells search engines who Uke is and where it is.
-  const sameAs = [links.instagram, links.tiktok, links.whatsapp, links.shop].filter(Boolean);
+  const sameAs = [links.instagram, links.tiktok, links.x, links.facebook].filter(Boolean);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -110,15 +110,9 @@ export default function Home() {
                 <a href="#events" className="btn btn--butter">
                   Explore our next event <span aria-hidden="true">↗</span>
                 </a>
-                {links.instagram ? (
-                  <a href={links.instagram} className="btn btn--ghost" {...ext}>
-                    Find us on Instagram
-                  </a>
-                ) : (
-                  <a href="#join" className="btn btn--ghost">
-                    Join the community
-                  </a>
-                )}
+                <a href="#join" className="btn btn--ghost">
+                  Join the community
+                </a>
               </div>
             </div>
             <a href="#about" className="cover__down" aria-label="Scroll to What is Uke?">
@@ -397,12 +391,12 @@ export default function Home() {
                   [
                     ["Instagram", links.instagram],
                     ["TikTok", links.tiktok],
-                    ["WhatsApp", links.whatsapp],
-                    ["Shop", links.shop],
+                    ["X", links.x],
+                    ["Facebook", links.facebook],
                   ] as const
-                ).map(([name, url]) => (
+                ).filter(([, url]) => url).map(([name, url]) => (
                   <li key={name}>
-                    {url ? <a href={url} {...ext}>{name}</a> : <span className="is-muted">{name}</span>}
+                    <a href={url} {...ext}>{name}</a>
                   </li>
                 ))}
               </ul>

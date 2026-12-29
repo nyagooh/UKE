@@ -724,7 +724,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .footer__cols li > * { display: inline-block; padding: .55rem 0; } /* thumb-sized rows */
 .footer__cols a { text-decoration: none; transition: color .3s; }
 .footer__cols a:hover { color: var(--butter); }
-.is-muted { opacity: .45; }
 /* Oversized wordmark, faded into the background */
 .footer__wordmark {
   /* Whole wordmark, kept modest so the footer stays short */

@@ -17,10 +17,10 @@ export const seo = {
 };
 
 export const links = {
-  instagram: "", // e.g. "https://instagram.com/uke.collective"
-  tiktok: "",
-  whatsapp: "", // e.g. a WhatsApp Channel or Community invite link
-  shop: "", // merchandise store; shows "soon" until set
+  instagram: "https://www.instagram.com/uke.kenya",
+  tiktok: "https://www.tiktok.com/@uke.kenya",
+  x: "https://x.com/ukekenya",
+  facebook: "https://www.facebook.com/share/1RWNZTNihV/",
   email: "", // e.g. "hello@yourdomain.com"
 };
 
