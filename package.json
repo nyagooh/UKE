@@ -5,8 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "tsc --noEmit"
+    "postbuild": "node scripts/images.mjs",
+    "start": "wrangler dev",
+    "preview": "npm run build && wrangler d1 migrations apply uke-members --local && wrangler dev",
+    "release": "wrangler d1 migrations apply uke-members --remote && wrangler deploy",
+    "lint": "tsc --noEmit && tsc -p worker"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -14,9 +17,12 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^5"
+    "sharp": "^0.35.6",
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
   }
 }
