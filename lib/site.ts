@@ -4,8 +4,12 @@
    ========================================================= */
 
 /** The live address of the site, used for canonical links, the sitemap and share cards.
- *  Set NEXT_PUBLIC_SITE_URL in your hosting settings (e.g. https://uke.co.ke). */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+ *  Set NEXT_PUBLIC_SITE_URL in your hosting settings (e.g. https://uke.co.ke). Until then, a site
+ *  on Vercel uses its own production address. */
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")
+).replace(/\/$/, "");
 
 /** Search and share copy. Keep the description under ~160 characters. */
 export const seo = {
