@@ -43,10 +43,10 @@ export function JoinForm() {
       const res = await fetch("/api/join", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ first_name, email, website: data.get("website") }),
+        body: JSON.stringify({ first_name, email, consent: true, website: data.get("website") }),
       });
       const body = await res.json().catch(() => ({}));
-      if (res.status === 503) {
+      if ([404, 405, 503].includes(res.status)) {
         setStatus({ msg: "Sign-ups open very soon. Follow us in the meantime." });
       } else if (!res.ok) {
         setStatus({ msg: body.error || "Something went wrong. Please try again.", error: true });
@@ -67,9 +67,10 @@ export function JoinForm() {
         <p>Thank you for joining the Uke community.</p>
         <p>
           {joined.emailed
-            ? "We've sent you an email with a discount code for our next event. If you can't see it, check your spam folder."
-            : "Your place is saved, but we couldn't send your welcome email just now. Fill in the form again tomorrow and we'll send your discount code."}
+            ? "Look out for our email with your own discount code for our first gathering. If you can't see it, check your spam folder."
+            : "Your place is saved. Your welcome email and discount code are taking a little longer, so look out for them soon."}
         </p>
+        <p className="join__again">Joined before? The code in your first email is still yours.</p>
       </div>
     );
   }

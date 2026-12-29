@@ -19,7 +19,7 @@ export const photos = {
   beingFace: { src: "/images/uke/sun-on-face.jpg", w: 900, h: 439, credit, alt: "A woman smiles into the sun" },
   together: { src: "/images/uke/boat-laughing.jpg", w: 1600, h: 1380, credit, alt: "Two friends lean together in a boat, laughing over a newspaper" },
   phone: { src: "/images/uke/smiling-at-phone.jpg", w: 792, h: 1056, credit, alt: "A woman in a navy Uke top smiles at her phone in a boat on the lake" },
-  becoming: { src: "/images/uke/boat-gazing.jpg", w: 1600, h: 2400, credit, alt: "A woman in a navy Uke top sits barefoot in a pink boat, looking out across the water" },
+  becoming: { src: "/images/uke/boat-soft-smile.jpg", w: 1280, h: 1600, credit, alt: "A woman in a white Uke top leans back in a pink boat on the lake, smiling softly as she looks across the water" },
   social: { src: "/images/uke/friend-photo.jpg", w: 1600, h: 1067, credit, alt: "A woman poses in a boat, laughing, while her friend takes her photo" },
   reading: { src: "/images/uke/more-joy-smile.jpg", w: 1008, h: 1260, credit, alt: "A woman smiles down at a Uke Times page that reads: More joy, more often" },
   culture: { src: "/images/uke/town-laughing.jpg", w: 1416, h: 1770, credit, alt: "A woman in a Uke top and long patterned skirt laughs on a Kisumu street corner" },

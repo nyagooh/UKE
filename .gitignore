@@ -4,5 +4,8 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .env*
+.dev.vars*
+!.dev.vars.example
+.wrangler/
 !.env.example
 .DS_Store
