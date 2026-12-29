@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { SwipeCue } from "@/components/SwipeCue";
 import { Swirl } from "@/components/Swirl";
 import { photoCredits, photos, type Photo } from "@/lib/photos";
-import { links, nextEvent, seo, siteUrl } from "@/lib/site";
+import { comingSoon, events, links, seo, siteUrl } from "@/lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -47,11 +47,18 @@ const experiences: { title: string; text: string; photo: Photo; focus?: string }
 const mailto = (e: string) => (e.startsWith("mailto:") ? e : `mailto:${e}`);
 const pad = (n: number) => String(n).padStart(2, "0");
 
+const eventDay = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(date));
+
+// Rebuild the page hourly, so events that have passed drop off without a new deploy.
+export const revalidate = 3600;
 
 export default function Home() {
-  const hasTickets = Boolean(nextEvent.ticketUrl);
-  const eventPhoto: Photo = nextEvent.image
-    ? { src: nextEvent.image, alt: nextEvent.title, credit: "", w: 1200, h: 1500 }
+  // Dates are compared in Kenyan time, so an event stays up until its day is over there.
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
+  const [next, ...later] = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const eventPhoto: Photo = next?.image
+    ? { src: next.image, alt: next.title, credit: "", w: 1200, h: 1500 }
     : photos.stillLife;
 
   // Structured data: tells search engines who Uke is and where it is.
@@ -307,29 +314,29 @@ export default function Home() {
           <div className="event__body">
             <p className="label">Next gathering</p>
             <h2 className="event__title">
-              {nextEvent.title}
+              {next?.title ?? comingSoon.title}
               <span>.</span>
             </h2>
             <dl className="event__details">
               <div>
                 <dt>When</dt>
-                <dd>{nextEvent.when}</dd>
+                <dd>{next ? [eventDay(next.date), next.time].filter(Boolean).join(", ") : comingSoon.when}</dd>
               </div>
               <div>
                 <dt>Where</dt>
-                <dd>{nextEvent.where}</dd>
+                <dd>{(next ?? comingSoon).where}</dd>
               </div>
               <div>
                 <dt>What</dt>
-                <dd>{nextEvent.what}</dd>
+                <dd>{(next ?? comingSoon).what}</dd>
               </div>
             </dl>
-            {!hasTickets && (
+            {!next?.ticketUrl && (
               <p className="event__note">Join the community to be the first to hear when tickets open.</p>
             )}
             <div className="event__actions">
-              {hasTickets ? (
-                <a href={nextEvent.ticketUrl} className="btn btn--aubergine" {...ext}>
+              {next?.ticketUrl ? (
+                <a href={next.ticketUrl} className="btn btn--aubergine" {...ext}>
                   Get tickets
                 </a>
               ) : (
@@ -343,6 +350,25 @@ export default function Home() {
                 </a>
               )}
             </div>
+            {later.length > 0 && (
+              <div className="event__later">
+                <h3>Also coming up</h3>
+                <ul>
+                  {later.map((e) => (
+                    <li key={e.date + e.title}>
+                      <p className="event__day">{[eventDay(e.date), e.time].filter(Boolean).join(", ")}</p>
+                      <p className="event__name">{e.title}</p>
+                      <p>{e.where}</p>
+                      {e.ticketUrl && (
+                        <a href={e.ticketUrl} {...ext}>
+                          Get tickets<span className="visually-hidden"> for {e.title}</span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
 

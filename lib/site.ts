@@ -24,11 +24,35 @@ export const links = {
   email: "", // e.g. "hello@yourdomain.com"
 };
 
-export const nextEvent = {
+export type UkeEvent = {
+  title: string;
+  date: string; // YYYY-MM-DD
+  time?: string; // e.g. "2pm to 6pm"
+  where: string;
+  what: string;
+  ticketUrl?: string; // empty: the button goes to the sign-up form
+  image?: string; // e.g. "/events/picnic.jpg" (put the file in /public/events)
+};
+
+/** Uke's events, in any order. The soonest one leads the Events section, the rest are listed
+ *  under it, and each disappears by itself the day after it happens. To add one, copy this in:
+ *
+ *  {
+ *    title: "Picnic by the lake",
+ *    date: "2027-02-14",
+ *    time: "2pm to 6pm",
+ *    where: "Dunga Beach, Kisumu",
+ *    what: "Bring a blanket and a friend.",
+ *    ticketUrl: "",
+ *    image: "",
+ *  },
+ */
+export const events: UkeEvent[] = [];
+
+/** Shown while there are no upcoming events. */
+export const comingSoon = {
   title: "Coming soon",
   when: "Date to be announced",
   where: "Kisumu",
   what: "Our first gathering. Details are on the way.",
-  ticketUrl: "", // when tickets open, the button links here instead of to the sign-up form
-  image: "", // e.g. "/events/picnic.jpg" (put the file in /public/events); empty shows an editorial still life
 };

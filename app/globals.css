@@ -623,6 +623,14 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .event__details dd { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
 .event__note { font-size: .95rem; opacity: .8; }
 .event__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.event__later { margin-top: 3rem; }
+.event__later h3 { font-size: 1.6rem; margin: 0 0 1rem; }
+.event__later ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(57, 21, 37, .25); }
+.event__later li { padding: 1rem 0; border-bottom: 1px solid rgba(57, 21, 37, .25); }
+.event__later p { margin: 0; }
+.event__later .event__day { font-size: .9rem; opacity: .8; }
+.event__later .event__name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
+.event__later a { display: inline-block; padding: .6rem 0; font-weight: 500; }
 
 @media (min-width: 761px) {
   .event { grid-template-columns: 1fr 1.15fr; }
