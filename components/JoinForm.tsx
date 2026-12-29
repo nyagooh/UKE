@@ -1,13 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type Status = { msg: string; error?: boolean } | null;
 
 export function JoinForm() {
   const [status, setStatus] = useState<Status>(null);
   const [sending, setSending] = useState(false);
+  const [joined, setJoined] = useState<{ name: string; emailed: boolean } | null>(null);
+  const done = useRef<HTMLDivElement>(null);
   const [invalid, setInvalid] = useState<"name" | "email" | null>(null);
+
+  // The form is replaced by the thank-you, so move focus there for keyboard and screen reader users.
+  useEffect(() => {
+    if (joined) done.current?.focus();
+  }, [joined]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,14 +51,27 @@ export function JoinForm() {
       } else if (!res.ok) {
         setStatus({ msg: body.error || "Something went wrong. Please try again.", error: true });
       } else {
-        form.reset();
-        setStatus({ msg: `Welcome to Uke, ${first_name}. We'll be in touch soon.` });
+        setJoined({ name: first_name, emailed: body.emailed !== false });
       }
     } catch {
       setStatus({ msg: "Something went wrong. Please try again in a moment.", error: true });
     } finally {
       setSending(false);
     }
+  }
+
+  if (joined) {
+    return (
+      <div className="join__done" ref={done} tabIndex={-1} role="status">
+        <p className="join__welcome">You&apos;re in, {joined.name}.</p>
+        <p>Thank you for joining the Uke community.</p>
+        <p>
+          {joined.emailed
+            ? "We've sent you an email with a discount code for our next event. If you can't see it, check your spam folder."
+            : "Your place is saved, but we couldn't send your welcome email just now. Fill in the form again tomorrow and we'll send your discount code."}
+        </p>
+      </div>
+    );
   }
 
   return (

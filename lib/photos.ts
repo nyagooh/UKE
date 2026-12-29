@@ -1,28 +1,34 @@
 /* =========================================================
-   Photography. Placeholder imagery from Unsplash and Pexels
-   (both free to use) until Uke has its own shoots.
-   To swap a photo: replace the file in /public/images, keep
-   the name (or change `src` here), and update the credit.
+   Photography: Uke's own shoot in Kisumu.
+   Every photo is a different shot, except the two small smiling faces (joyFace, beingFace),
+   which are close-ups from `culture` and `cover`.
+   To swap a photo: add the file to /public/images/uke under a
+   new name, then update `src`, the size and `alt` here.
    ========================================================= */
 
 export type Photo = { src: string; alt: string; credit: string; w: number; h: number };
 
+/** The photographer's name. Shown behind "Photo credits" in the footer; hidden while empty. */
+const credit: string = "";
+
 export const photos = {
-  cover: { src: "/images/hero-golden.jpg", w: 2400, h: 1600, credit: "Pexels", alt: "Three stylish Black women laugh together in warm golden light, one in a pink hat, one in a marigold dress" },
-  portrait: { src: "/images/portrait-close.jpg", w: 1200, h: 1800, credit: "melvin Ankrah", alt: "Close portrait of a smiling woman with an afro, resting against a red cushion" },
-  table: { src: "/images/still-life-table.jpg", w: 1200, h: 1797, credit: "Magdalena Raczka", alt: "Flowers in vintage glass bottles on a sage linen tablecloth" },
-  red: { src: "/images/portrait-red.jpg", w: 1200, h: 1500, credit: "Godfred Kwakye", alt: "A woman in a white shirt crouches against a deep red backdrop" },
-  flowers: { src: "/images/flowers-light.jpg", w: 1200, h: 800, credit: "Claire", alt: "Two stems in glass vases caught in a slice of late light" },
-  together: { src: "/images/together.jpg", w: 1600, h: 2000, credit: "Dwayne Joe", alt: "Two women with natural hair embrace and laugh against a dark backdrop in Nairobi" },
-  becoming: { src: "/images/becoming-red.jpg", w: 1600, h: 2000, credit: "Studio YW", alt: "A woman in a black dress crouches, chin in hand, against a deep red studio backdrop" },
-  social: { src: "/images/cal-social.jpg", w: 1600, h: 1067, credit: "Pexels", alt: "Two women laugh together on a sofa, one in rust, one in ivory" },
-  gathering: { src: "/images/gathering.jpg", w: 1200, h: 2133, credit: "Kingsley Hemans", alt: "A woman in a kente headwrap laughs in front of a gingham cloth" },
-  reading: { src: "/images/cal-circle.jpg", w: 1600, h: 1067, credit: "Pexels", alt: "Three women share a book on a cream sofa, laughing" },
-  pottery: { src: "/images/cal-creative.jpg", w: 1600, h: 1067, credit: "Pexels", alt: "A woman in a red apron paints at an easel in a sunlit studio" },
-  outing: { src: "/images/cal-outing.jpg", w: 1600, h: 1067, credit: "Pexels", alt: "Two friends rest on rocks by the water on a day out" },
-  retreat: { src: "/images/cal-retreat.jpg", w: 1600, h: 2400, credit: "Pexels", alt: "Two friends lie on a blanket in the grass, taking a selfie and laughing" },
-  conversation: { src: "/images/cal-conversation.jpg", w: 1600, h: 1067, credit: "Pexels", alt: "Three women in bright prints and a headwrap chat over mugs of tea" },
-  stillLife: { src: "/images/flower-still-life.jpg", w: 1200, h: 1389, credit: "Abraham van Beyeren (public domain, via Europeana)", alt: "A lush Dutch still life of roses, tulips and peonies on a dark ledge" },
+  cover: { src: "/images/uke/boat-two-friends.jpg", w: 2400, h: 1600, credit, alt: "Two women in Uke tops sit in the bow of a pink boat on Lake Victoria, smiling into the sun" },
+  portrait: { src: "/images/uke/laughing-together.jpg", w: 948, h: 1279, credit, alt: "Two friends lean in close and laugh together in a pink boat on the lake" },
+  smiling: { src: "/images/uke/white-top-smile.jpg", w: 792, h: 1056, credit, alt: "A woman in a white Uke top smiles at the camera, one arm in the air" },
+  joyFace: { src: "/images/uke/eyes-closed-laugh.jpg", w: 720, h: 532, credit, alt: "A woman laughs with her eyes closed" },
+  beingFace: { src: "/images/uke/sun-on-face.jpg", w: 900, h: 439, credit, alt: "A woman smiles into the sun" },
+  together: { src: "/images/uke/boat-laughing.jpg", w: 1600, h: 1380, credit, alt: "Two friends lean together in a boat, laughing over a newspaper" },
+  phone: { src: "/images/uke/smiling-at-phone.jpg", w: 792, h: 1056, credit, alt: "A woman in a navy Uke top smiles at her phone in a boat on the lake" },
+  becoming: { src: "/images/uke/boat-gazing.jpg", w: 1600, h: 2400, credit, alt: "A woman in a navy Uke top sits barefoot in a pink boat, looking out across the water" },
+  social: { src: "/images/uke/friend-photo.jpg", w: 1600, h: 1067, credit, alt: "A woman poses in a boat, laughing, while her friend takes her photo" },
+  reading: { src: "/images/uke/more-joy-smile.jpg", w: 1008, h: 1260, credit, alt: "A woman smiles down at a Uke Times page that reads: More joy, more often" },
+  culture: { src: "/images/uke/town-laughing.jpg", w: 1416, h: 1770, credit, alt: "A woman in a Uke top and long patterned skirt laughs on a Kisumu street corner" },
+  outing: { src: "/images/uke/kampala-street-sign.jpg", w: 1600, h: 2000, credit, alt: "A woman reads the Uke Times under the Kampala Street sign in Kisumu" },
+  retreat: { src: "/images/uke/arms-up-laughing.jpg", w: 1176, h: 1470, credit, alt: "A woman in a white Uke top laughs in a pink boat with both arms in the air" },
+  conversation: { src: "/images/uke/sharing-secrets.jpg", w: 864, h: 1080, credit, alt: "Two friends on a bench put their heads together behind an open Uke Times" },
+  event: { src: "/images/uke/two-friends-smile.jpg", w: 792, h: 1056, credit, alt: "Two friends sit close in a pink boat on the lake, one beaming at the camera" },
+  gaze: { src: "/images/uke/boat-gaze.jpg", w: 780, h: 1598, credit, alt: "A woman in a navy Uke top looks up into the sun, hand on her hip" },
+  bigSmile: { src: "/images/uke/big-smile.jpg", w: 842, h: 1700, credit, alt: "A woman in a grey Uke top gives the camera a big, open smile" },
 } satisfies Record<string, Photo>;
 
-export const photoCredits = Array.from(new Set(Object.values(photos).map((p) => p.credit)));
+export const photoCredits = Array.from(new Set(Object.values(photos).map((p) => p.credit))).filter(Boolean);

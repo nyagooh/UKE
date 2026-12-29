@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { SwipeCue } from "@/components/SwipeCue";
 import { Swirl } from "@/components/Swirl";
 import { photoCredits, photos, type Photo } from "@/lib/photos";
-import { links, nextEvent, seo, siteUrl } from "@/lib/site";
+import { comingSoon, events, links, seo, siteUrl } from "@/lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -36,35 +36,33 @@ const values = [
 ];
 
 const experiences: { title: string; text: string; photo: Photo; focus?: string }[] = [
-  { title: "Social gatherings", text: "Picnics, brunches, games afternoons, themed gatherings and social mixers.", photo: photos.social, focus: "50% 45%" },
-  { title: "Interest-based circles", text: "Reading clubs, film discussions, hobby groups and shared-interest meetups.", photo: photos.reading, focus: "50% 40%" },
-  { title: "Creative & cultural", text: "Art sessions, craft and pottery workshops, food experiences, culture.", photo: photos.pottery, focus: "38% 50%" },
-  { title: "Outings & exploration", text: "City explorations, day trips, the outdoors, and discovering more of where we live.", photo: photos.outing, focus: "55% 50%" },
-  { title: "Retreats & escapes", text: "Weekend getaways and curated retreats: longer time together, deeper connection.", photo: photos.retreat, focus: "50% 35%" },
+  { title: "Social gatherings", text: "Picnics, brunches, games afternoons, themed gatherings and social mixers.", photo: photos.social, focus: "58% 50%" },
+  { title: "Interest-based circles", text: "Reading clubs, film discussions, hobby groups and shared-interest meetups.", photo: photos.reading, focus: "50% 50%" },
+  { title: "Creative & cultural", text: "Art sessions, craft and pottery workshops, food experiences, culture.", photo: photos.culture, focus: "50% 50%" },
+  { title: "Outings & exploration", text: "City explorations, day trips, the outdoors, and discovering more of where we live.", photo: photos.outing, focus: "50% 50%" },
+  { title: "Retreats & escapes", text: "Weekend getaways and curated retreats: longer time together, deeper connection.", photo: photos.retreat, focus: "50% 50%" },
   { title: "Conversations", text: "Informal, themed dialogues on identity, culture, relationships and everyday life.", photo: photos.conversation, focus: "50% 50%" },
 ];
 
 const mailto = (e: string) => (e.startsWith("mailto:") ? e : `mailto:${e}`);
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function RunningHead({ page, title }: { page: number; title: string }) {
-  return (
-    <div className="runhead" aria-hidden="true">
-      <span>Uke</span>
-      <span>{title}</span>
-      <span>p. {pad(page)}</span>
-    </div>
-  );
-}
+const eventDay = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(date));
+
+// Rebuild the page hourly, so events that have passed drop off without a new deploy.
+export const revalidate = 3600;
 
 export default function Home() {
-  const hasTickets = Boolean(nextEvent.ticketUrl);
-  const eventPhoto: Photo = nextEvent.image
-    ? { src: nextEvent.image, alt: nextEvent.title, credit: "", w: 1200, h: 1500 }
-    : photos.stillLife;
+  // Dates are compared in Kenyan time, so an event stays up until its day is over there.
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
+  const [next, ...later] = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const eventPhoto: Photo = next?.image
+    ? { src: next.image, alt: next.title, credit: "", w: 1200, h: 1500 }
+    : photos.event;
 
   // Structured data: tells search engines who Uke is and where it is.
-  const sameAs = [links.instagram, links.tiktok, links.whatsapp, links.shop].filter(Boolean);
+  const sameAs = [links.instagram, links.tiktok, links.x, links.facebook].filter(Boolean);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -119,15 +117,9 @@ export default function Home() {
                 <a href="#events" className="btn btn--butter">
                   Explore our next event <span aria-hidden="true">↗</span>
                 </a>
-                {links.instagram ? (
-                  <a href={links.instagram} className="btn btn--ghost" {...ext}>
-                    Find us on Instagram
-                  </a>
-                ) : (
-                  <a href="#join" className="btn btn--ghost">
-                    Join the community
-                  </a>
-                )}
+                <a href="#join" className="btn btn--ghost">
+                  Join the community
+                </a>
               </div>
             </div>
             <a href="#about" className="cover__down" aria-label="Scroll to What is Uke?">
@@ -140,7 +132,6 @@ export default function Home() {
 
         {/* ============ WHAT IS UKE (spread) ============ */}
         <section className="spread" id="about">
-          <RunningHead page={2} title="What is Uke?" />
           <div className="spread__text">
             <p className="label">What is Uke?</p>
             <h2 className="spread__lede">
@@ -165,31 +156,28 @@ export default function Home() {
               photo={photos.portrait}
               className="spread__main"
               sizes="(min-width: 761px) 40vw, 90vw"
-              caption={<><b>Fig. 01</b> Third space <i>(n.)</i> — a place beyond home and work where we gather, connect and belong.</>}
             />
             <Pic
-              photo={photos.table}
+              photo={photos.smiling}
               className="spread__inset"
               sizes="(min-width: 761px) 18vw, 50vw"
-              caption={<><b>Fig. 02</b> The long table.</>}
             />
           </div>
         </section>
 
         {/* ============ JOY. COMMUNITY. BEING. ============ */}
         <section className="manifesto">
-          <RunningHead page={3} title="What we believe" />
           <h2 className="manifesto__words">
             <span>
               Joy.
               <span className="inline-pic">
-                <Pic photo={photos.red} sizes="20vw" focus="50% 45%" />
+                <Pic photo={photos.joyFace} sizes="20vw" focus="50% 50%" />
               </span>
             </span>
             <span>Community.</span>
             <span>
               <span className="inline-pic inline-pic--wide">
-                <Pic photo={photos.flowers} sizes="20vw" focus="40% 50%" />
+                <Pic photo={photos.beingFace} sizes="20vw" focus="50% 50%" />
               </span>
               <em>Being.</em>
             </span>
@@ -220,10 +208,9 @@ export default function Home() {
               photo={photos.together}
               className="together__img"
               sizes="(min-width: 761px) 40vw, 90vw"
-              focus="50% 40%"
-              caption={<><b>Fig. 03</b> Nairobi. Two friends, one frame.</>}
+              focus="58% 40%"
             />
-            <Pic photo={photos.table} className="together__inset" sizes="200px" focus="50% 60%" />
+            <Pic photo={photos.phone} className="together__inset" sizes="200px" focus="50% 50%" />
             <svg className="together__stamp" viewBox="0 0 200 200" aria-hidden="true">
               <defs>
                 <path id="stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
@@ -242,7 +229,6 @@ export default function Home() {
               photo={photos.becoming}
               sizes="(min-width: 761px) 50vw, 100vw"
               focus="50% 60%"
-              caption={<><b>Fig. 04</b> She doesn&apos;t have to have it all figured out.</>}
             />
           </div>
           <div className="becoming__body">
@@ -324,34 +310,33 @@ export default function Home() {
             photo={eventPhoto}
             className="event__img"
             sizes="(min-width: 761px) 45vw, 90vw"
-            caption={nextEvent.image ? undefined : <><b>Plate</b> Still life with flowers, 1663–65.</>}
           />
           <div className="event__body">
             <p className="label">Next gathering</p>
             <h2 className="event__title">
-              {nextEvent.title}
+              {next?.title ?? comingSoon.title}
               <span>.</span>
             </h2>
             <dl className="event__details">
               <div>
                 <dt>When</dt>
-                <dd>{nextEvent.when}</dd>
+                <dd>{next ? [eventDay(next.date), next.time].filter(Boolean).join(", ") : comingSoon.when}</dd>
               </div>
               <div>
                 <dt>Where</dt>
-                <dd>{nextEvent.where}</dd>
+                <dd>{(next ?? comingSoon).where}</dd>
               </div>
               <div>
                 <dt>What</dt>
-                <dd>{nextEvent.what}</dd>
+                <dd>{(next ?? comingSoon).what}</dd>
               </div>
             </dl>
-            {!hasTickets && (
+            {!next?.ticketUrl && (
               <p className="event__note">Join the community to be the first to hear when tickets open.</p>
             )}
             <div className="event__actions">
-              {hasTickets ? (
-                <a href={nextEvent.ticketUrl} className="btn btn--aubergine" {...ext}>
+              {next?.ticketUrl ? (
+                <a href={next.ticketUrl} className="btn btn--aubergine" {...ext}>
                   Get tickets
                 </a>
               ) : (
@@ -365,13 +350,32 @@ export default function Home() {
                 </a>
               )}
             </div>
+            {later.length > 0 && (
+              <div className="event__later">
+                <h3>Also coming up</h3>
+                <ul>
+                  {later.map((e) => (
+                    <li key={e.date + e.title}>
+                      <p className="event__day">{[eventDay(e.date), e.time].filter(Boolean).join(", ")}</p>
+                      <p className="event__name">{e.title}</p>
+                      <p>{e.where}</p>
+                      {e.ticketUrl && (
+                        <a href={e.ticketUrl} {...ext}>
+                          Get tickets<span className="visually-hidden"> for {e.title}</span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
 
         {/* ============ JOIN ============ */}
         <section className="join" id="join">
           <div className="join__box">
-            <Pic photo={photos.gathering} className="join__img join__img--left" sizes="(min-width: 761px) 35vw, 90vw" focus="50% 30%" />
+            <Pic photo={photos.gaze} className="join__img join__img--left" sizes="(min-width: 761px) 35vw, 90vw" focus="50% 25%" />
             <div className="join__body">
               <p className="join__masthead">The Uke List</p>
               <h2>
@@ -382,7 +386,7 @@ export default function Home() {
               </p>
               <JoinForm />
             </div>
-            <Pic photo={photos.portrait} className="join__img join__img--right" sizes="(min-width: 761px) 25vw, 50vw" focus="50% 30%" />
+            <Pic photo={photos.bigSmile} className="join__img join__img--right" sizes="(min-width: 761px) 25vw, 50vw" focus="30% 20%" />
           </div>
         </section>
       </main>
@@ -413,12 +417,12 @@ export default function Home() {
                   [
                     ["Instagram", links.instagram],
                     ["TikTok", links.tiktok],
-                    ["WhatsApp", links.whatsapp],
-                    ["Shop", links.shop],
+                    ["X", links.x],
+                    ["Facebook", links.facebook],
                   ] as const
-                ).map(([name, url]) => (
+                ).filter(([, url]) => url).map(([name, url]) => (
                   <li key={name}>
-                    {url ? <a href={url} {...ext}>{name}</a> : <span className="is-muted">{name}</span>}
+                    <a href={url} {...ext}>{name}</a>
                   </li>
                 ))}
               </ul>
@@ -443,10 +447,12 @@ export default function Home() {
 
         <div className="footer__bar">
           <p>© {new Date().getFullYear()} Uke. All rights reserved.</p>
-          <details className="footer__credits">
-            <summary>Photo credits</summary>
-            <p>{photoCredits.join(" · ")}</p>
-          </details>
+          {photoCredits.length > 0 && (
+            <details className="footer__credits">
+              <summary>Photo credits</summary>
+              <p>{photoCredits.join(" · ")}</p>
+            </details>
+          )}
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>

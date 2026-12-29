@@ -94,28 +94,10 @@ a { color: inherit; }
 
 section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 
-/* Magazine running head: brand · section · page */
-.runhead {
-  position: absolute;
-  top: 1.6rem; left: var(--pad); right: var(--pad);
-  display: none; justify-content: space-between;
-  font-size: .64rem; letter-spacing: .24em; text-transform: uppercase;
-  opacity: .55;
-}
-@media (min-width: 761px) { .runhead { display: flex; } }
-
 /* ---------- Editorial image frame ---------- */
 .pic { margin: 0; position: relative; }
 .pic__frame { position: relative; overflow: hidden; background: var(--sand); height: 100%; }
 .pic__frame img { object-fit: cover; transition: transform 1.6s var(--ease), scale 1.8s var(--ease); }
-.pic__cap {
-  font-size: .78rem;
-  line-height: 1.45;
-  margin-top: .8rem;
-  max-width: 38ch;
-}
-.pic__cap b { font-weight: 500; letter-spacing: .18em; text-transform: uppercase; font-size: .66rem; margin-right: .6em; }
-.pic__cap i { font-family: var(--serif); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -308,8 +290,8 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
     --foot: clamp(2rem, 6svh, 3.5rem);
     --group: calc(var(--foot) + 2.1 * var(--fs) + .3945 * var(--logo) + 8rem); /* height of the whole text group */
     --photo: max(66.67vw, 100svh);                                    /* the photo is 3:2 */
-    /* Raise the photo until her smile (58% down it) sits just above "uke", never leaving a gap at the top */
-    --rise: min(0px, 100svh - var(--group) - .5rem - .58 * var(--photo));
+    /* Raise the photo until the nearer face (chin 50% down it) sits just above "uke", never leaving a gap at the top */
+    --rise: clamp(-.16 * var(--photo), 100svh - var(--group) - .5rem - .5 * var(--photo), 0px); /* .16 keeps the other head in frame */
     padding: 5.5rem var(--pad) var(--foot);
   }
   .cover__bg { inset: var(--rise) 0 auto; height: var(--photo); }
@@ -355,7 +337,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .spread__images { position: relative; padding-bottom: 6rem; margin-right: -1rem; }
 .spread__main .pic__frame { aspect-ratio: 4 / 5.4; }
-.spread__main .pic__cap { margin-left: 52%; }
 .spread__inset {
   position: absolute;
   left: -1rem;
@@ -367,13 +348,11 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 @media (min-width: 761px) {
   .spread__cols { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .spread__images { width: 100%; max-width: 34rem; margin: 0 0 0 auto; padding-bottom: 8rem; }
-  .spread__main .pic__cap { margin-left: calc(34% + 1.5rem); }
   .spread__inset { left: -12%; width: 46%; }
 }
 @media (min-width: 1025px) {
   .spread { grid-template-columns: 1.15fr 1fr; }
   .spread__images { max-width: none; }
-  .spread__main .pic__cap { margin-left: 34%; }
   .spread__inset { left: -18%; }
 }
 
@@ -452,7 +431,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .together__collage { position: relative; padding: 1rem 0 3rem 1.5rem; isolation: isolate; }
 .together__img { max-width: 30rem; margin-left: auto; }
 .together__img .pic__frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
-.together__img .pic__cap { text-align: right; padding-left: 40%; }
 .together__inset {
   position: absolute; left: 0; bottom: 0; width: 38%; max-width: 13rem;
   border: 8px solid var(--ivory); box-shadow: 0 18px 40px rgba(57, 21, 37, .18);
@@ -469,7 +447,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 @media (min-width: 761px) {
   .together { grid-template-columns: 1fr 1fr; }
   .together__collage { padding: 2rem 0 4rem 3rem; }
-  .together__img .pic__cap { padding-left: 0; }
   .together__stamp { left: 12%; top: 3rem; width: 8.5rem; height: 8.5rem; }
 }
 
@@ -486,15 +463,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 }
 .becoming__image .pic { position: absolute; inset: 0; }
 .becoming__image .pic__frame { height: 100%; }
-.becoming__image .pic__cap {
-  position: absolute;
-  left: 1.25rem; bottom: 1.25rem;
-  margin: 0;
-  color: var(--ivory);
-  background: rgba(57, 21, 37, .55);
-  padding: .5rem .9rem;
-  backdrop-filter: blur(4px);
-}
 .becoming__body { padding: clamp(3.5rem, 7vw, 6rem) var(--pad); }
 .becoming__body h2 { margin-bottom: 1.25rem; max-width: 14ch; font-size: clamp(2.06rem, 1.29rem + 2.41vw, 3.61rem); }
 .becoming__body h2 em { color: var(--ivory); }
@@ -642,7 +610,16 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   margin: 0 auto;
 }
 .event__img { max-width: 24rem; }
-.event__img .pic__frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+.event__img { isolation: isolate; }
+.event__img .pic__frame { aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; }
+/* The same lace edging as the values cards, which needs the same 3:4 arch */
+.event__img::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: -5% -6.667%;
+  background: var(--butter);
+  -webkit-mask: url(/lace-arch.svg) center / 100% 100% no-repeat;
+  mask: url(/lace-arch.svg) center / 100% 100% no-repeat;
+}
 .event__title { font-size: clamp(3.01rem, 1.72rem + 5.16vw, 6.88rem); margin-bottom: 2.5rem; }
 .event__title span { color: var(--olive); }
 .event__details { margin: 0 0 2rem; border-top: 1px solid rgba(57, 21, 37, .25); }
@@ -655,6 +632,14 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .event__details dd { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
 .event__note { font-size: .95rem; opacity: .8; }
 .event__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.event__later { margin-top: 3rem; }
+.event__later h3 { font-size: 1.6rem; margin: 0 0 1rem; }
+.event__later ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(57, 21, 37, .25); }
+.event__later li { padding: 1rem 0; border-bottom: 1px solid rgba(57, 21, 37, .25); }
+.event__later p { margin: 0; }
+.event__later .event__day { font-size: .9rem; opacity: .8; }
+.event__later .event__name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
+.event__later a { display: inline-block; padding: .6rem 0; font-weight: 500; }
 
 @media (min-width: 761px) {
   .event { grid-template-columns: 1fr 1.15fr; }
@@ -734,6 +719,10 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .join__form .btn:hover { background: var(--aubergine-2); }
 .join__status { margin: 0; min-height: 1.3em; font-family: var(--serif); font-size: 1.1rem; color: var(--aubergine); }
 .join__status.is-error { color: #b4472f; }
+/* Thank-you that takes the form's place */
+.join__done { margin: 2rem 0 0; padding-top: 1.75rem; border-top: 1px solid rgba(57, 21, 37, .25); outline: none; }
+.join__done p { margin: 0 auto .8rem; max-width: 34ch; }
+.join__done .join__welcome { font-family: var(--serif); font-size: 2rem; line-height: 1.1; overflow-wrap: anywhere; }
 
 /* ---------- Footer: brand + columns, faded wordmark, bottom bar ---------- */
 .footer {
@@ -756,7 +745,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .footer__cols li > * { display: inline-block; padding: .55rem 0; } /* thumb-sized rows */
 .footer__cols a { text-decoration: none; transition: color .3s; }
 .footer__cols a:hover { color: var(--butter); }
-.is-muted { opacity: .45; }
 /* Oversized wordmark, faded into the background */
 .footer__wordmark {
   /* Whole wordmark, kept modest so the footer stays short */
@@ -808,6 +796,15 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   section { padding-block: 4.5rem; }
   .label { margin-bottom: 1.1rem; }
 
+  /* Bar: solid maroon once the page moves. The shadow carries the colour above the bar, so no page
+     shows over it while the phone's address bar slides away or the page bounces */
+  .nav { transition-duration: .2s; }
+  .nav.is-scrolled {
+    background: var(--aubergine); color: var(--butter); border-bottom-color: rgba(247, 223, 139, .16);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .nav.is-scrolled, .nav.menu-open { box-shadow: 0 -4rem 0 var(--aubergine); }
+
   /* Cover: her face, then the centred cover line and two stacked actions at the foot.
      The top padding keeps her face clear when the screen is short. */
   .cover__frame {
@@ -822,16 +819,16 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .cover__down svg { width: 12px; height: 17px; }
   /* Second action: outlined, so the yellow button still leads */
   .cover__actions .btn--ghost { background: none; backdrop-filter: none; border-color: rgba(247, 223, 139, .7); }
-  /* The photo is raised so her smile always lands just above the lettering: 24.9rem is the height of
-     the text group, 37.4% places her mouth. It ends before the foot, where the burgundy is solid */
-  .cover__bg { inset: calc(37.4% - 24.9rem - var(--lift)) 0 auto; height: 110%; }
-  .cover__bg img { object-position: 56% 50%; }
+  /* The photo is raised so the nearer face always lands just above the lettering: 24.9rem is the height of
+     the text group, 50% places her chin. It ends before the foot, where the burgundy is solid */
+  .cover__bg { inset: calc(50% - 24.9rem - var(--lift)) 0 auto; height: 100%; }
+  .cover__bg img { object-position: 55% 50%; }
   /* Burgundy: one long, eased fade from the foot, measured like the copy so the text has the same
      backing on every phone, plus the fade behind the bar */
   .cover__frame::after {
     height: auto; inset: 0;
     background:
-      linear-gradient(0deg, #411a2b calc(25rem + var(--lift) - 47.4%), rgba(60, 24, 40, .86) calc(11rem + var(--lift)), rgba(56, 21, 36, .74) calc(16rem + var(--lift)),
+      linear-gradient(0deg, #411a2b calc(25rem + var(--lift) - 50%), rgba(60, 24, 40, .86) calc(11rem + var(--lift)), rgba(56, 21, 36, .74) calc(16rem + var(--lift)),
         rgba(54, 19, 34, .6) calc(19rem + var(--lift)), rgba(55, 20, 35, .4) calc(22rem + var(--lift)), rgba(57, 21, 37, .16) calc(25rem + var(--lift)), rgba(57, 21, 37, 0) calc(29rem + var(--lift))),
       linear-gradient(180deg, rgba(40, 12, 24, .8), rgba(40, 12, 24, .5) 3.5rem, rgba(40, 12, 24, 0) 8rem);
   }
@@ -840,7 +837,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   .spread__lede { font-size: clamp(2.02rem, 9.12vw, 2.75rem); line-height: .98; margin-bottom: 2rem; }
   .spread__images { margin-right: calc(var(--pad) * -1); }
   .spread__inset { left: 0; }
-  .spread__main .pic__cap, .together__img .pic__cap { padding-right: var(--pad); }
 
   .manifesto { gap: 2.25rem; }
   .manifesto__words { font-size: clamp(3.2rem, 16.6vw, 6.02rem); }
@@ -854,7 +850,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 
   /* Becoming: tall plate, with the page sliding up over its foot */
   .becoming__image { aspect-ratio: 4 / 5.2; }
-  .becoming__image .pic__cap { bottom: 3.25rem; }
   .becoming__body { position: relative; margin-top: -2.25rem; border-radius: 2.25rem 2.25rem 0 0; background: var(--blue); padding-top: 3.25rem; }
   .becoming__body h2 { font-size: clamp(2.41rem, 11.18vw, 3.44rem); }
   .becoming__list li { font-size: 1.07rem; line-height: 1.15; padding-block: 1rem; }
