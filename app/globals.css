@@ -610,7 +610,16 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   margin: 0 auto;
 }
 .event__img { max-width: 24rem; }
-.event__img .pic__frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+.event__img { isolation: isolate; }
+.event__img .pic__frame { aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; }
+/* The same lace edging as the values cards, which needs the same 3:4 arch */
+.event__img::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: -5% -6.667%;
+  background: var(--butter);
+  -webkit-mask: url(/lace-arch.svg) center / 100% 100% no-repeat;
+  mask: url(/lace-arch.svg) center / 100% 100% no-repeat;
+}
 .event__title { font-size: clamp(3.01rem, 1.72rem + 5.16vw, 6.88rem); margin-bottom: 2.5rem; }
 .event__title span { color: var(--olive); }
 .event__details { margin: 0 0 2rem; border-top: 1px solid rgba(57, 21, 37, .25); }
