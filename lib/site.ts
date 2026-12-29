@@ -3,13 +3,8 @@
    next event. Empty links are hidden on the site.
    ========================================================= */
 
-/** The live address of the site, used for canonical links, the sitemap and share cards.
- *  Set NEXT_PUBLIC_SITE_URL in your hosting settings (e.g. https://uke.co.ke). Until then, a site
- *  on Vercel uses its own production address. */
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")
-).replace(/\/$/, "");
+/** The live address of the site, used for canonical links, the sitemap, share cards and emails. */
+export const siteUrl = "https://www.weareuke.com";
 
 /** Search and share copy. Keep the description under ~160 characters. */
 export const seo = {
@@ -25,11 +20,18 @@ export const links = {
   tiktok: "https://www.tiktok.com/@uke.kenya",
   x: "https://x.com/ukekenya",
   facebook: "https://www.facebook.com/share/1RWNZTNihV/",
-  email: "", // e.g. "hello@yourdomain.com"
+  email: "hello@weareuke.com",
 };
 
-/** What the code in the welcome email is worth, e.g. "10% off". Empty: "a discount". */
-export const joinDiscount: string = "";
+/** The welcome discount, in percent: 10 means "10% off". While it's 0, sign-ups stay closed, because
+ *  the welcome email promises an amount. Changing it only affects codes made from then on. */
+export const discountPercent: number = 10;
+
+/** Which event new codes are for. Change it after the first one, e.g. to "second-gathering". */
+export const codeEvent = "first-gathering";
+
+/** Today in Kenya, as YYYY-MM-DD, so an event stays up until its day is over there. */
+export const kenyanDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
 
 export type UkeEvent = {
   title: string;
