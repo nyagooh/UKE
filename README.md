@@ -56,8 +56,9 @@ Use Uke's own Cloudflare account on the Free plan.
 4. Secrets, each with `npx wrangler secret put NAME`: `RESEND_API_KEY`, `ADMIN_PASSWORD`
    (long: 20 characters or more), `RESEND_WEBHOOK_SECRET` and, when there's a ticketing platform, `TICKET_API_KEY`.
 5. Cloudflare > Workers & Pages > uke > Settings > Builds: connect the GitHub repository. Branch `main`, build
-   command `npm run build`, deploy command `npm run release`. Turn off builds for other branches.
-   The build's API token also needs the **D1: Edit** permission, or the deploy command is refused.
+   command `npm run build`, deploy command `npx wrangler deploy`. Turn off builds for other branches.
+   When a file is added to `migrations`, run `npx wrangler d1 migrations apply uke-members --remote` by hand
+   before pushing.
 
 ### Go live
 
