@@ -719,6 +719,10 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .join__form .btn:hover { background: var(--aubergine-2); }
 .join__status { margin: 0; min-height: 1.3em; font-family: var(--serif); font-size: 1.1rem; color: var(--aubergine); }
 .join__status.is-error { color: #b4472f; }
+/* Thank-you that takes the form's place */
+.join__done { margin: 2rem 0 0; padding-top: 1.75rem; border-top: 1px solid rgba(57, 21, 37, .25); outline: none; }
+.join__done p { margin: 0 auto .8rem; max-width: 34ch; }
+.join__done .join__welcome { font-family: var(--serif); font-size: 2rem; line-height: 1.1; overflow-wrap: anywhere; }
 
 /* ---------- Footer: brand + columns, faded wordmark, bottom bar ---------- */
 .footer {
