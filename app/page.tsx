@@ -216,7 +216,7 @@ export default function Home() {
             <Pic
               photo={photos.becoming}
               sizes="(min-width: 761px) 50vw, 100vw"
-              focus="50% 60%"
+              focus="50% 30%"
             />
           </div>
           <div className="becoming__body">
