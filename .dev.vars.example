@@ -1,0 +1,6 @@
+# Only for testing sign-ups on your own computer with `npm run preview`: copy this file to .dev.vars.
+# The live site's keys are kept in Cloudflare. Never put real keys in a file that goes to GitHub.
+RESEND_API_KEY=
+ADMIN_PASSWORD=
+TICKET_API_KEY=
+RESEND_WEBHOOK_SECRET=

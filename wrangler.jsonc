@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Uke's own Cloudflare account, so this can't be published to another one by mistake.
+  "account_id": "b5259a51407646d78f203ace29370775",
+  "name": "uke",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.weareuke.com/*", "zone_name": "weareuke.com" },
+    { "pattern": "weareuke.com/*", "zone_name": "weareuke.com" }
+  ],
+  // The website itself is the files in /out. Only these addresses run code.
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/api/*", "/admin", "/admin/*", "/unsubscribe"]
+  },
+  // database_id comes from `npx wrangler d1 create uke-members`.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "uke-members", "database_id": "97301acc-6b2b-4600-82c6-d722d682c83c" }
+  ],
+  "ratelimits": [
+    { "name": "JOIN_LIMIT", "namespace_id": "7101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "PRIVATE_LIMIT", "namespace_id": "7102", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Every 10 minutes: try again to send any welcome email that didn't go out.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "observability": { "enabled": true }
+}
