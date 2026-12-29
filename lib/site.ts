@@ -28,6 +28,9 @@ export const links = {
   email: "", // e.g. "hello@yourdomain.com"
 };
 
+/** What the code in the welcome email is worth, e.g. "10% off". Empty: "a discount". */
+export const joinDiscount: string = "";
+
 export type UkeEvent = {
   title: string;
   date: string; // YYYY-MM-DD
