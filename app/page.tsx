@@ -36,11 +36,11 @@ const values = [
 ];
 
 const experiences: { title: string; text: string; photo: Photo; focus?: string }[] = [
-  { title: "Social gatherings", text: "Picnics, brunches, games afternoons, themed gatherings and social mixers.", photo: photos.social, focus: "50% 45%" },
-  { title: "Interest-based circles", text: "Reading clubs, film discussions, hobby groups and shared-interest meetups.", photo: photos.reading, focus: "50% 40%" },
-  { title: "Creative & cultural", text: "Art sessions, craft and pottery workshops, food experiences, culture.", photo: photos.pottery, focus: "38% 50%" },
-  { title: "Outings & exploration", text: "City explorations, day trips, the outdoors, and discovering more of where we live.", photo: photos.outing, focus: "55% 50%" },
-  { title: "Retreats & escapes", text: "Weekend getaways and curated retreats: longer time together, deeper connection.", photo: photos.retreat, focus: "50% 35%" },
+  { title: "Social gatherings", text: "Picnics, brunches, games afternoons, themed gatherings and social mixers.", photo: photos.social, focus: "58% 50%" },
+  { title: "Interest-based circles", text: "Reading clubs, film discussions, hobby groups and shared-interest meetups.", photo: photos.reading, focus: "50% 50%" },
+  { title: "Creative & cultural", text: "Art sessions, craft and pottery workshops, food experiences, culture.", photo: photos.culture, focus: "50% 50%" },
+  { title: "Outings & exploration", text: "City explorations, day trips, the outdoors, and discovering more of where we live.", photo: photos.outing, focus: "50% 50%" },
+  { title: "Retreats & escapes", text: "Weekend getaways and curated retreats: longer time together, deeper connection.", photo: photos.retreat, focus: "50% 50%" },
   { title: "Conversations", text: "Informal, themed dialogues on identity, culture, relationships and everyday life.", photo: photos.conversation, focus: "50% 50%" },
 ];
 
@@ -59,7 +59,7 @@ export default function Home() {
   const [next, ...later] = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const eventPhoto: Photo = next?.image
     ? { src: next.image, alt: next.title, credit: "", w: 1200, h: 1500 }
-    : photos.stillLife;
+    : photos.event;
 
   // Structured data: tells search engines who Uke is and where it is.
   const sameAs = [links.instagram, links.tiktok, links.x, links.facebook].filter(Boolean);
@@ -158,7 +158,7 @@ export default function Home() {
               sizes="(min-width: 761px) 40vw, 90vw"
             />
             <Pic
-              photo={photos.table}
+              photo={photos.smiling}
               className="spread__inset"
               sizes="(min-width: 761px) 18vw, 50vw"
             />
@@ -171,13 +171,13 @@ export default function Home() {
             <span>
               Joy.
               <span className="inline-pic">
-                <Pic photo={photos.red} sizes="20vw" focus="50% 45%" />
+                <Pic photo={photos.joyFace} sizes="20vw" focus="50% 50%" />
               </span>
             </span>
             <span>Community.</span>
             <span>
               <span className="inline-pic inline-pic--wide">
-                <Pic photo={photos.flowers} sizes="20vw" focus="40% 50%" />
+                <Pic photo={photos.beingFace} sizes="20vw" focus="50% 50%" />
               </span>
               <em>Being.</em>
             </span>
@@ -208,9 +208,9 @@ export default function Home() {
               photo={photos.together}
               className="together__img"
               sizes="(min-width: 761px) 40vw, 90vw"
-              focus="50% 40%"
+              focus="58% 40%"
             />
-            <Pic photo={photos.table} className="together__inset" sizes="200px" focus="50% 60%" />
+            <Pic photo={photos.phone} className="together__inset" sizes="200px" focus="50% 50%" />
             <svg className="together__stamp" viewBox="0 0 200 200" aria-hidden="true">
               <defs>
                 <path id="stamp-circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
@@ -375,7 +375,7 @@ export default function Home() {
         {/* ============ JOIN ============ */}
         <section className="join" id="join">
           <div className="join__box">
-            <Pic photo={photos.gathering} className="join__img join__img--left" sizes="(min-width: 761px) 35vw, 90vw" focus="50% 30%" />
+            <Pic photo={photos.gaze} className="join__img join__img--left" sizes="(min-width: 761px) 35vw, 90vw" focus="50% 25%" />
             <div className="join__body">
               <p className="join__masthead">The Uke List</p>
               <h2>
@@ -386,7 +386,7 @@ export default function Home() {
               </p>
               <JoinForm />
             </div>
-            <Pic photo={photos.portrait} className="join__img join__img--right" sizes="(min-width: 761px) 25vw, 50vw" focus="50% 30%" />
+            <Pic photo={photos.bigSmile} className="join__img join__img--right" sizes="(min-width: 761px) 25vw, 50vw" focus="30% 20%" />
           </div>
         </section>
       </main>
@@ -447,10 +447,12 @@ export default function Home() {
 
         <div className="footer__bar">
           <p>© {new Date().getFullYear()} Uke. All rights reserved.</p>
-          <details className="footer__credits">
-            <summary>Photo credits</summary>
-            <p>{photoCredits.join(" · ")}</p>
-          </details>
+          {photoCredits.length > 0 && (
+            <details className="footer__credits">
+              <summary>Photo credits</summary>
+              <p>{photoCredits.join(" · ")}</p>
+            </details>
+          )}
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
