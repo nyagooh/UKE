@@ -47,15 +47,6 @@ const experiences: { title: string; text: string; photo: Photo; focus?: string }
 const mailto = (e: string) => (e.startsWith("mailto:") ? e : `mailto:${e}`);
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function RunningHead({ page, title }: { page: number; title: string }) {
-  return (
-    <div className="runhead" aria-hidden="true">
-      <span>Uke</span>
-      <span>{title}</span>
-      <span>p. {pad(page)}</span>
-    </div>
-  );
-}
 
 export default function Home() {
   const hasTickets = Boolean(nextEvent.ticketUrl);
@@ -140,7 +131,6 @@ export default function Home() {
 
         {/* ============ WHAT IS UKE (spread) ============ */}
         <section className="spread" id="about">
-          <RunningHead page={2} title="What is Uke?" />
           <div className="spread__text">
             <p className="label">What is Uke?</p>
             <h2 className="spread__lede">
@@ -176,7 +166,6 @@ export default function Home() {
 
         {/* ============ JOY. COMMUNITY. BEING. ============ */}
         <section className="manifesto">
-          <RunningHead page={3} title="What we believe" />
           <h2 className="manifesto__words">
             <span>
               Joy.

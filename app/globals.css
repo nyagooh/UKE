@@ -94,16 +94,6 @@ a { color: inherit; }
 
 section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 
-/* Magazine running head: brand · section · page */
-.runhead {
-  position: absolute;
-  top: 1.6rem; left: var(--pad); right: var(--pad);
-  display: none; justify-content: space-between;
-  font-size: .64rem; letter-spacing: .24em; text-transform: uppercase;
-  opacity: .55;
-}
-@media (min-width: 761px) { .runhead { display: flex; } }
-
 /* ---------- Editorial image frame ---------- */
 .pic { margin: 0; position: relative; }
 .pic__frame { position: relative; overflow: hidden; background: var(--sand); height: 100%; }
