@@ -22,9 +22,10 @@ export type Member = {
   email_sent_at: string | null;
   email_next_try_at: string | null;
   email_error: string | null;
-  code: string;
-  percent: number;
-  event: string;
+  /** Only members who joined before 30 December 2026 have a discount code. */
+  code: string | null;
+  percent: number | null;
+  event: string | null;
   redeemed_at: string | null;
   order_ref: string | null;
 };

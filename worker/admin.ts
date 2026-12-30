@@ -72,7 +72,7 @@ async function list(env: Env, url: URL) {
       (SELECT COUNT(*) FROM codes WHERE redeemed_at IS NOT NULL) used, (SELECT COUNT(*) FROM codes WHERE redeemed_at IS NULL) unused,
       SUM(email_status IN ('failed', 'bounced')) problems FROM members`),
     env.DB.prepare(
-      `${MEMBER_SQL} WHERE instr(lower(members.first_name || ' ' || members.email || ' ' || codes.code), lower(?)) OR ? = ''
+      `${MEMBER_SQL} WHERE instr(lower(members.first_name || ' ' || members.email || ' ' || ifnull(codes.code, '')), lower(?)) OR ? = ''
        ORDER BY members.joined_at DESC LIMIT ? OFFSET ?`,
     ).bind(q, q, PAGE + 1, from),
   ]);
@@ -102,8 +102,8 @@ ${rows
   .map(
     (m) => `<tr><td>${day(m.joined_at)}</td><td>${h(m.first_name)}</td><td>${h(m.email)}</td><td>${m.subscribed ? "Yes" : "No"}</td>
 <td${["failed", "bounced", "complained"].includes(m.email_status) ? ' class="bad"' : ""}>${emailWords[m.email_status] ?? h(m.email_status)} ${m.subscribed ? button("resend", "Send again", m) : ""}${m.email_error ? `<small>${h(m.email_error)}</small>` : ""}</td>
-<td><code>${h(m.code)}</code></td><td>${m.percent}%</td>
-<td>${m.redeemed_at ? `${h(m.order_ref)} ${button("unredeem", "Undo", m)}<small>${day(m.redeemed_at)}</small>` : button("redeem", "Mark as used", m)}</td></tr>`,
+<td><code>${h(m.code)}</code></td><td>${m.code ? `${m.percent}%` : ""}</td>
+<td>${!m.code ? "" : m.redeemed_at ? `${h(m.order_ref)} ${button("unredeem", "Undo", m)}<small>${day(m.redeemed_at)}</small>` : button("redeem", "Mark as used", m)}</td></tr>`,
   )
   .join("")}</table></div>
 <p>${rows.length ? "" : "Nobody here yet. "}${from ? go(Math.max(0, from - PAGE), "← Newer") : ""} ${rows.length > PAGE ? go(from + PAGE, "Older →") : ""}</p>`,
