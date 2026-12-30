@@ -4,6 +4,15 @@ import { MEMBER_SQL, sendWelcome } from "./welcome";
 const EMAIL_RE = /^[^\s@<>"(),:;\\[\]]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 // The name is printed in an email, so links are refused: nobody can use the form to send adverts.
 const NOT_A_NAME = /[<>/\\@:]|www\.|\.[a-z]{2,}/i;
+// Common slips when typing an address. The email would bounce, or go to a stranger.
+const SLIPS: [RegExp, string][] = [
+  [/\.(con|cmo|ocm|vom|xom|comm|coom)$/, ".com"],
+  [/@(gmial|gmai|gamil|gmal|gnail|gmaill|gemail)\./, "@gmail."],
+  [/@(outlok|outlock|outloo|oulook|outllook)\./, "@outlook."],
+  [/@(hotmial|hotmai|hotmal|hotmil)\./, "@hotmail."],
+  [/@(yaho|yahooo|yhoo|yahho)\./, "@yahoo."],
+  [/@(gmail|outlook|hotmail)\.(co|cm|om)$/, "@$1.com"],
+];
 const DAY = 24 * 60 * 60 * 1000;
 
 /** The join form. Someone who has already joined gets the same answer as a new member, so the page
@@ -32,6 +41,8 @@ export async function join(req: Request, env: Env): Promise<Response> {
   if (!firstName) return json({ error: "Tell us your first name." }, 400);
   if (NOT_A_NAME.test(firstName)) return json({ error: "Just your first name, please." }, 400);
   if (email.length > 120 || !EMAIL_RE.test(email)) return json({ error: "That email doesn't look quite right." }, 400);
+  const meant = SLIPS.reduce((address, [slip, right]) => address.replace(slip, right), email);
+  if (meant !== email) return json({ error: `Did you mean ${meant}? Please check your email.` }, 400);
   if (body.consent !== true) return json({ error: "Tick the box so we can send you updates." }, 400);
 
   const id = crypto.randomUUID();
