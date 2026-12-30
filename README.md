@@ -12,31 +12,34 @@ npm run lint       # checks the code
 ```
 
 For `npm run preview`, copy `.dev.vars.example` to `.dev.vars` first. The form opens once `RESEND_API_KEY` there has a
-value and `discountPercent` in `lib/site.ts` is above 0. With a made-up key everything works except sending; a real
+value. With a made-up key everything works except sending; a real
 key sends real emails.
 
 ## How it fits together
 
 - **The page** (`app`, `components`) is built into plain files that Cloudflare serves for free.
-- **The form, emails, codes and members page** are one small Cloudflare Worker (`worker`).
-- **Members and codes** are in a Cloudflare D1 database, `uke-members` (`migrations`).
+- **The form, emails and members page** are one small Cloudflare Worker (`worker`).
+- **Members** are in a Cloudflare D1 database, `uke-members` (`migrations`).
 - **Resend** sends the welcome email from `hello@weareuke.com`. **Zoho** is the inbox that gets the replies.
 
 ## Everyday jobs
 
 Edit, then push to `main` on GitHub: Cloudflare builds and publishes it in a few minutes.
 
-- **See members, search, download a spreadsheet, send an email again, mark a code as used:**
+- **See members, search, download a spreadsheet, send an email again:**
   `https://www.weareuke.com/admin`. Any username, and the `ADMIN_PASSWORD` you set.
-- **Discount:** `discountPercent` in `lib/site.ts`. While it's 0, sign-ups are closed. A code keeps the amount
-  it was made with. After the first event, change `codeEvent` as well.
 - **Welcome email:** `lib/welcome-email.ts`. Its pictures come from `scripts/email-images.mjs`.
+  It shows the next event with its poster and ticket link, and leaves that part out when there isn't one.
+- **Join pop-up:** `components/JoinPopup.tsx`. It opens about 2 seconds after someone lands, every time,
+  until they join on that device. Links to `/#join` go straight to the form instead.
 - **Is email arriving?** The members page shows Sent, Delivered, Bounced or Not sent. More detail is in
   Resend under **Emails**. Unsent ones are tried again for about two days.
 - **Social and email links:** `links` in `lib/site.ts`.
-- **Events:** add them to `events` in `lib/site.ts` (there's an example to copy). The soonest leads,
+- **Events:** add them to `events` in `lib/site.ts` (copy the one there), with `price`, `expect`,
+  `ticketUrl` and a 4:5 poster as `image`. The soonest leads,
   the rest are listed under it, and past ones disappear by themselves. With none, the page says
-  "Coming soon". Event images go in `public/events/`.
+  "Coming soon". Event images go in `public/events/`, with a new file name whenever
+  the picture changes.
 - **Page text:** `app/page.tsx`. **Styles and colours:** `app/globals.css`.
 - **Undo a bad change:** Cloudflare > Workers & Pages > uke > Deployments > pick an older one > Rollback.
 
@@ -54,7 +57,7 @@ Use Uke's own Cloudflare account on the Free plan.
    key with sending access only, and a webhook to `https://www.weareuke.com/api/resend-webhook` for delivered,
    bounced, complained, suppressed and failed (it starts working after go-live).
 4. Secrets, each with `npx wrangler secret put NAME`: `RESEND_API_KEY`, `ADMIN_PASSWORD`
-   (long: 20 characters or more), `RESEND_WEBHOOK_SECRET` and, when there's a ticketing platform, `TICKET_API_KEY`.
+   (long: 20 characters or more) and `RESEND_WEBHOOK_SECRET`.
 5. Cloudflare > Workers & Pages > uke > Settings > Builds: connect the GitHub repository. Branch `main`, build
    command `npm run build`, deploy command `npx wrangler deploy`. Turn off builds for other branches.
    When a file is added to `migrations`, run `npx wrangler d1 migrations apply uke-members --remote` by hand
@@ -74,11 +77,11 @@ Use Uke's own Cloudflare account on the Free plan.
 5. In Cloudflare, under SSL/TLS > Edge Certificates, turn on **Always Use HTTPS**.
 6. Turn off **Email Address Obfuscation** in Cloudflare's settings for the domain. It rewrites the address in the footer.
 
-## For a ticketing platform
+## Discount codes (not in use)
 
-`POST https://www.weareuke.com/api/codes/check` with `{"code":"UKE-..."}` says whether a code is good and its
-percentage. Compare its `event` with the event being sold, because codes for older events still show. `POST /api/codes/redeem` with `{"code":"UKE-...","order_ref":"their order number"}` uses it up. It works
-once per code; repeating the same order number is safe. Both need the header `Authorization: Bearer <TICKET_API_KEY>`.
+People who joined before 30 December 2026 were emailed a one-use 10% code. New members don't get one. The old codes
+still show on the members page, where they can be marked as used. A ticketing platform could check them
+through `worker/codes.ts`, which stays off until a `TICKET_API_KEY` secret is set.
 
 ## Brand assets
 

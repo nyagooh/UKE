@@ -1,5 +1,6 @@
 import { Events } from "@/components/Events";
 import { JoinForm } from "@/components/JoinForm";
+import { JoinPopup } from "@/components/JoinPopup";
 import { Logo } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { Pic } from "@/components/Pic";
@@ -7,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { SwipeCue } from "@/components/SwipeCue";
 import { Swirl } from "@/components/Swirl";
 import { photoCredits, photos, type Photo } from "@/lib/photos";
-import { kenyanDay, links, seo, siteUrl } from "@/lib/site";
+import { kenyanDay, links, seo, siteUrl, upcoming } from "@/lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -75,6 +76,21 @@ export default function Home() {
         inLanguage: "en-KE",
         publisher: { "@id": `${siteUrl}/#organization` },
       },
+      // Lets Google list the events.
+      ...upcoming().map((e) => ({
+        "@type": "Event",
+        name: e.title,
+        startDate: e.date,
+        description: e.what,
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: e.where, address: { "@type": "PostalAddress", addressLocality: "Kisumu", addressCountry: "KE" } },
+        organizer: { "@id": `${siteUrl}/#organization` },
+        ...(e.image ? { image: siteUrl + e.image } : {}),
+        ...(e.ticketUrl && e.price
+          ? { offers: { "@type": "Offer", url: e.ticketUrl, price: e.price.replace(/\D/g, ""), priceCurrency: "KES" } }
+          : {}),
+      })),
     ],
   };
 
@@ -86,6 +102,7 @@ export default function Home() {
       />
       <Nav />
       <Reveal />
+      <JoinPopup />
 
       <main id="top">
         {/* ============ COVER ============ */}
@@ -103,7 +120,7 @@ export default function Home() {
               </p>
               <div className="cover__actions">
                 <a href="#events" className="btn btn--butter">
-                  Explore our next event <span aria-hidden="true">↗</span>
+                  Explore our next event
                 </a>
                 <a href="#join" className="btn btn--ghost">
                   Join the community
