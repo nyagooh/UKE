@@ -620,6 +620,24 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
   -webkit-mask: url(/lace-arch.svg) center / 100% 100% no-repeat;
   mask: url(/lace-arch.svg) center / 100% 100% no-repeat;
 }
+/* A poster is shown whole, on a butter mat with lace hanging along both edges */
+.event__img--poster { display: block; position: relative; padding: .9rem; background: var(--butter); margin-block: 28px; transition: rotate .5s var(--ease); }
+.event__img--poster .pic__frame { aspect-ratio: 4 / 5; border-radius: 0; }
+.event__img--poster .pic__frame img { scale: 1 !important; animation: none !important; } /* nothing may crop its words */
+.event__img--poster::before, .event__img--poster::after {
+  content: ""; position: absolute; z-index: 0; inset: auto 0 -28px; height: 29px; background: var(--butter);
+  -webkit-mask: url(/lace-trim.svg) center 0 / 47px 29px repeat-x; mask: url(/lace-trim.svg) center 0 / 47px 29px repeat-x;
+}
+.event__img--poster::before { inset: -28px 0 auto; transform: scaleY(-1); }
+.event__img--poster:focus-visible { outline: 2px solid var(--aubergine); outline-offset: 34px; }
+.event__expect h3 { font-size: 1.6rem; margin: 0 0 .75rem; }
+.event__expect ul { list-style: none; margin: 0; padding: 0; }
+.event__expect li { position: relative; padding: .3rem 0 .3rem 1.9rem; line-height: 1.45; }
+.event__expect li::before {
+  content: ""; position: absolute; left: 0; top: .62rem; width: 1.1rem; height: 1rem; background: #d9536f;
+  clip-path: path("M8.8 15.5C-3 7.5 -.5 0 4.6 0C7.2 0 8.8 2 8.8 3.6C8.8 2 10.4 0 13 0C18.1 0 20.6 7.5 8.8 15.5Z");
+}
+.event__expect b { font-weight: 600; }
 .event__title { font-size: clamp(3.01rem, 1.72rem + 5.16vw, 6.88rem); margin-bottom: 2.5rem; }
 .event__title span { color: var(--olive); }
 .event__details { margin: 0 0 2rem; border-top: 1px solid rgba(57, 21, 37, .25); }
