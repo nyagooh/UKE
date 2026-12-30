@@ -23,13 +23,6 @@ export const links = {
   email: "hello@weareuke.com",
 };
 
-/** The welcome discount, in percent: 10 means "10% off". While it's 0, sign-ups stay closed, because
- *  the welcome email promises an amount. Changing it only affects codes made from then on. */
-export const discountPercent: number = 10;
-
-/** Which event new codes are for. Change it after the first one, e.g. to "second-gathering". */
-export const codeEvent = "first-gathering";
-
 /** Today in Kenya, as YYYY-MM-DD, so an event stays up until its day is over there. */
 export const kenyanDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
 
