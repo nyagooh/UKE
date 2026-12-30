@@ -13,7 +13,6 @@ const SLIPS: [RegExp, string][] = [
   [/@(yaho|yahooo|yhoo|yahho)\./, "@yahoo."],
   [/@(gmail|outlook|hotmail)\.(co|cm|om)$/, "@$1.com"],
 ];
-const DAY = 24 * 60 * 60 * 1000;
 
 /** The join form. Someone who has already joined gets the same answer as a new member, so the page
  *  doesn't tell strangers who is in the community. */
@@ -62,8 +61,8 @@ export async function join(req: Request, env: Env): Promise<Response> {
     await env.DB.prepare("UPDATE members SET subscribed = 1, unsubscribed_at = NULL, consent_at = ? WHERE id = ?")
       .bind(at, member.id)
       .run();
-    // Same email again, at most once a day, so the form can't be used to flood someone's inbox.
-    if (member.email_sent_at && Date.now() - Date.parse(member.email_sent_at) < DAY) return json({ ok: true, emailed: true });
+    // The welcome email goes out once. The members page can send it again.
+    if (member.email_sent_at) return json({ ok: true, emailed: true });
     // Already being sent, or waiting for the retry job.
     if (member.email_next_try_at && member.email_next_try_at > at) return json({ ok: true, emailed: false });
   }
