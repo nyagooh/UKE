@@ -38,8 +38,8 @@ export type UkeEvent = {
   image?: string; // e.g. "/events/picnic.jpg" (put the file in /public/events). Posters are 4:5
 };
 
-/** Uke's events, in any order. The soonest one leads the Events section, the welcome email and the
- *  join pop-up. The rest are listed under it, and each disappears by itself the day after it happens. */
+/** Uke's events, in any order. The soonest one leads the Events section and the welcome
+ *  email. The rest are listed under it, and each disappears by itself the day after it happens. */
 export const events: UkeEvent[] = [
   {
     title: "2027 Vision Board Party",

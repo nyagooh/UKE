@@ -8,7 +8,8 @@ export const POPUP_KEY = "uke-popup";
 
 type Status = { msg: string; error?: boolean } | null;
 
-export function JoinForm({ button = "Join Uke" }: { button?: string }) {
+/** `showEvent` adds the next event and its ticket link to the thank-you. */
+export function JoinForm({ button = "Join Uke", showEvent = true }: { button?: string; showEvent?: boolean }) {
   const id = useId(); // the form is on the page and in the pop-up, so its fields need their own ids
   const [status, setStatus] = useState<Status>(null);
   const [sending, setSending] = useState(false);
@@ -76,10 +77,10 @@ export function JoinForm({ button = "Join Uke" }: { button?: string }) {
         <p>Thank you for joining the Uke community.</p>
         <p>
           {joined.emailed
-            ? "We've just sent you a little love letter. Can't see it? Look in Junk, Spam or the Other tab, then tap Not junk so you don't miss the next one."
+            ? "Your welcome email is on its way. Joined before? You're already one of us, so look for it in your inbox. If it's in Junk, tap Not junk."
             : "Your place is saved. Your welcome email is taking a little longer, so look out for it soon."}
         </p>
-        {next?.ticketUrl && (
+        {showEvent && next?.ticketUrl && (
           <>
             <p className="join__next">
               First up: <b>{next.title}</b>, {eventDay(next.date)}.
@@ -126,7 +127,7 @@ export function JoinForm({ button = "Join Uke" }: { button?: string }) {
       </div>
       <label className="consent">
         <input type="checkbox" name="consent" required />
-        <span>I&apos;d like to receive updates from Uke. I can unsubscribe at any time.</span>
+        <span>Yes, email me Uke news and invites. I can unsubscribe at any time.</span>
       </label>
       <button type="submit" className="btn btn--butter btn--wide" disabled={sending}>
         {button}

@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { JoinForm, POPUP_KEY } from "@/components/JoinForm";
 import { Pic } from "@/components/Pic";
 import { photos } from "@/lib/photos";
-import { eventDay, upcoming } from "@/lib/site";
 
-const DELAY = 2500; // long enough to see the cover first
-const QUIET_DAYS = 7; // after closing it
+const DELAY = 2000; // milliseconds after landing, counting the time the page took to load
 
 // Across, down (both in %), size, tilt.
 const hearts = [
@@ -16,13 +14,12 @@ const hearts = [
   [46, 88, "1.6rem", -8],
 ] as const;
 
-/** Should this visitor see the pop-up? Not if they've joined, closed it this week, or came for a
- *  particular part of the page (weareuke.com/#join, for example). */
+/** Opens every time someone lands, unless they've joined on this device or their link goes straight
+ *  to the form (weareuke.com/#join). */
 function wanted() {
-  if (location.hash.length > 1) return false;
+  if (location.hash === "#join") return false;
   try {
-    const seen = localStorage.getItem(POPUP_KEY);
-    return seen !== "joined" && !(Date.now() - Number(seen) < QUIET_DAYS * 86_400_000);
+    return localStorage.getItem(POPUP_KEY) !== "joined";
   } catch {
     return true;
   }
@@ -36,15 +33,15 @@ export function JoinPopup() {
   useEffect(() => {
     if (!wanted()) return;
     let timer: ReturnType<typeof setTimeout>;
-    const start = () => {
+    const start = (wait: number) => {
       timer = setTimeout(() => {
         // Don't interrupt someone who is already typing or has the menu open.
         const busy = document.activeElement?.matches("input, textarea") || document.querySelector(".nav.menu-open");
-        if (busy) start();
+        if (busy) start(DELAY);
         else if (wanted()) setOpen(true);
-      }, DELAY);
+      }, wait);
     };
-    start();
+    start(Math.max(500, DELAY - performance.now()));
     return () => clearTimeout(timer);
   }, []);
 
@@ -52,23 +49,16 @@ export function JoinPopup() {
     if (open) dialog.current?.showModal();
   }, [open]);
 
-  function onClose() {
-    setOpen(false);
-    try {
-      if (localStorage.getItem(POPUP_KEY) !== "joined") localStorage.setItem(POPUP_KEY, String(Date.now()));
-    } catch {}
-  }
   const close = () => dialog.current?.close();
 
   // Nothing is downloaded until it opens.
   if (!open) return null;
-  const [next] = upcoming();
   return (
     <dialog
       ref={dialog}
       className="popup"
       aria-labelledby="popup-title"
-      onClose={onClose}
+      onClose={() => setOpen(false)}
       onClick={(e) => e.target === dialog.current && close()}
     >
       <div className="popup__card">
@@ -79,11 +69,7 @@ export function JoinPopup() {
         </button>
         <div className="popup__art">
           <Pic photo={photos.event} className="popup__polaroid" sizes="260px" focus="60% 40%" />
-          <Pic
-            photo={next?.image ? { src: next.image, alt: `Poster for the ${next.title}`, credit: "", w: 1024, h: 1280 } : photos.portrait}
-            className="popup__polaroid"
-            sizes="260px"
-          />
+          <Pic photo={photos.portrait} className="popup__polaroid" sizes="260px" />
           <img className="popup__bow" src="/email/bow.png" alt="" width={320} height={250} />
           {hearts.map(([x, y, size, turn], i) => (
             <svg key={i} className="popup__heart" viewBox="-52 -48 104 92" style={{ left: `${x}%`, top: `${y}%`, width: size, rotate: `${turn}deg` }} aria-hidden="true">
@@ -93,17 +79,12 @@ export function JoinPopup() {
         </div>
         <div className="popup__body">
           <h2 id="popup-title">
-            You can <em>sit with us.</em>
+            Join the <em>fly girls club.</em>
           </h2>
           <p className="popup__intro">
-            Uke is where Kisumu&apos;s girls find their girls. Join free, and be first to hear about every gathering.
+            We&apos;re a community of fly women in the Lake Region: Kisumu, Kisii, Homa Bay, Siaya, Migori, Busia and beyond.
           </p>
-          <JoinForm button="Count me in" />
-          {next && (
-            <p className="popup__next">
-              First up: <b>{next.title}</b>, {eventDay(next.date)}
-            </p>
-          )}
+          <JoinForm button="Join the community" showEvent={false} />
         </div>
       </div>
     </dialog>

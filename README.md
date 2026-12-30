@@ -30,8 +30,8 @@ Edit, then push to `main` on GitHub: Cloudflare builds and publishes it in a few
   `https://www.weareuke.com/admin`. Any username, and the `ADMIN_PASSWORD` you set.
 - **Welcome email:** `lib/welcome-email.ts`. Its pictures come from `scripts/email-images.mjs`.
   It shows the next event with its poster and ticket link, and leaves that part out when there isn't one.
-- **Join pop-up:** `components/JoinPopup.tsx`. It opens a few seconds after someone lands, then stays away for
-  a week if they close it, and for good once they join on that device.
+- **Join pop-up:** `components/JoinPopup.tsx`. It opens about 2 seconds after someone lands, every time,
+  until they join on that device. Links to `/#join` go straight to the form instead.
 - **Is email arriving?** The members page shows Sent, Delivered, Bounced or Not sent. More detail is in
   Resend under **Emails**. Unsent ones are tried again for about two days.
 - **Social and email links:** `links` in `lib/site.ts`.
