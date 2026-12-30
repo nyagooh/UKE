@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Pic } from "@/components/Pic";
 import { photos, type Photo } from "@/lib/photos";
-import { comingSoon, eventDay, kenyanDay, links, upcoming } from "@/lib/site";
+import { comingSoon, eventDay, kenyanDay, upcoming } from "@/lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -28,7 +28,7 @@ export function Events({ builtOn }: { builtOn: string }) {
         <Pic photo={photos.event} className="event__img" sizes="(min-width: 761px) 45vw, 90vw" />
       )}
       <div className="event__body">
-        <p className="label">Next gathering</p>
+        <p className="label">Our next event</p>
         <h2 className="event__title">
           {next?.title ?? comingSoon.title}
           <span>.</span>
@@ -71,16 +71,11 @@ export function Events({ builtOn }: { builtOn: string }) {
         <div className="event__actions">
           {next?.ticketUrl ? (
             <a href={next.ticketUrl} className="btn btn--aubergine" {...ext}>
-              Save my seat <span aria-hidden="true">↗</span>
+              Save my seat
             </a>
           ) : (
             <a href="#join" className="btn btn--aubergine">
               Get notified
-            </a>
-          )}
-          {links.instagram && (
-            <a href={links.instagram} className="btn btn--line" {...ext}>
-              Follow along
             </a>
           )}
         </div>

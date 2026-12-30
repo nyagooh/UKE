@@ -120,7 +120,7 @@ export default function Home() {
               </p>
               <div className="cover__actions">
                 <a href="#events" className="btn btn--butter">
-                  Explore our next event <span aria-hidden="true">↗</span>
+                  Explore our next event
                 </a>
                 <a href="#join" className="btn btn--ghost">
                   Join the community

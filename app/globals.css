@@ -122,8 +122,6 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .btn--butter:hover { background: var(--ivory); }
 .btn--aubergine { background: var(--aubergine); color: var(--butter); }
 .btn--aubergine:hover { background: var(--aubergine-2); }
-.btn--line { border-color: var(--aubergine); color: var(--aubergine); }
-.btn--line:hover { background: var(--aubergine); color: var(--butter); }
 .btn--wide { width: 100%; padding-block: 1.25em; }
 
 /* ---------- Nav ---------- */

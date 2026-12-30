@@ -85,7 +85,7 @@ export function JoinForm({ button = "Join Uke" }: { button?: string }) {
               First up: <b>{next.title}</b>, {eventDay(next.date)}.
             </p>
             <a className="btn btn--aubergine" href={next.ticketUrl} target="_blank" rel="noopener noreferrer">
-              Save my seat <span aria-hidden="true">↗</span>
+              Save my seat
             </a>
           </>
         )}
