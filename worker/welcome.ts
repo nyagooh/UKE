@@ -7,9 +7,9 @@ const REPLY_TO = "hello@weareuke.com";
 /** With the growing gaps between tries, this is about two days. */
 const MAX_ATTEMPTS = 18;
 
-/** A member with their newest code. Add a WHERE clause on `members`. */
+/** A member, with their discount code if they have one. Add a WHERE clause on `members`. */
 export const MEMBER_SQL = `SELECT members.*, codes.code, codes.percent, codes.event, codes.redeemed_at, codes.order_ref
-  FROM members JOIN codes ON codes.rowid = (SELECT MAX(rowid) FROM codes WHERE member_id = members.id)`;
+  FROM members LEFT JOIN codes ON codes.rowid = (SELECT MAX(rowid) FROM codes WHERE member_id = members.id)`;
 
 /** Sends the welcome email and records how it went. "quota" means Resend's daily or monthly limit is used up. */
 export async function sendWelcome(env: Env, member: Member): Promise<"sent" | "failed" | "quota"> {
@@ -41,7 +41,7 @@ export async function sendWelcome(env: Env, member: Member): Promise<"sent" | "f
         from: FROM,
         to: [member.email],
         reply_to: REPLY_TO,
-        ...welcomeEmail({ firstName: member.first_name, code: member.code, percent: member.percent, unsubscribe }),
+        ...welcomeEmail({ firstName: member.first_name, unsubscribe }),
         headers: { "List-Unsubscribe": `<${unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       }),
       signal: AbortSignal.timeout(10_000),

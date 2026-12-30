@@ -55,6 +55,6 @@ const scallops = (colour, back, flip) => {
   const d = W / n;
   return svg(W, 44, `<rect width="100%" height="100%" fill="${back}"/><g fill="${colour}"${flip ? ` transform="translate(0 44) scale(1 -1)"` : ""}><rect width="100%" height="14"/>${Array.from({ length: n }, (_, i) => `<circle cx="${d * (i + 0.5)}" cy="14" r="${d / 2}"/>`).join("")}</g>`);
 };
-await save(scallops(blush, rose), "scallop-blush-on-rose.png");
+await save(scallops(rose, cream, true), "scallop-rose-on-cream.png");
 await save(scallops(cream, rose, true), "scallop-cream-on-rose.png");
 await save(scallops(cream, aubergine), "scallop-cream.png");
