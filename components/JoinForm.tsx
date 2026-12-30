@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { eventDay, upcoming } from "@/lib/site";
+
+/** Remembers on this device that someone has joined, so the pop-up leaves them alone. */
+export const POPUP_KEY = "uke-popup";
 
 type Status = { msg: string; error?: boolean } | null;
 
-export function JoinForm() {
+export function JoinForm({ button = "Join Uke" }: { button?: string }) {
+  const id = useId(); // the form is on the page and in the pop-up, so its fields need their own ids
   const [status, setStatus] = useState<Status>(null);
   const [sending, setSending] = useState(false);
   const [joined, setJoined] = useState<{ name: string; emailed: boolean } | null>(null);
@@ -51,6 +56,9 @@ export function JoinForm() {
       } else if (!res.ok) {
         setStatus({ msg: body.error || "Something went wrong. Please try again.", error: true });
       } else {
+        try {
+          localStorage.setItem(POPUP_KEY, "joined");
+        } catch {} // private browsing
         setJoined({ name: first_name, emailed: body.emailed !== false });
       }
     } catch {
@@ -61,16 +69,26 @@ export function JoinForm() {
   }
 
   if (joined) {
+    const [next] = upcoming();
     return (
       <div className="join__done" ref={done} tabIndex={-1} role="status">
         <p className="join__welcome">You&apos;re in, {joined.name}.</p>
         <p>Thank you for joining the Uke community.</p>
         <p>
           {joined.emailed
-            ? "Look out for our email with your own discount code for our first gathering. If you can't see it, check your spam folder."
-            : "Your place is saved. Your welcome email and discount code are taking a little longer, so look out for them soon."}
+            ? "We've just sent you a little love letter. Can't see it? Look in Junk, Spam or the Other tab, then tap Not junk so you don't miss the next one."
+            : "Your place is saved. Your welcome email is taking a little longer, so look out for it soon."}
         </p>
-        <p className="join__again">Joined before? The code in your first email is still yours.</p>
+        {next?.ticketUrl && (
+          <>
+            <p className="join__next">
+              First up: <b>{next.title}</b>, {eventDay(next.date)}.
+            </p>
+            <a className="btn btn--aubergine" href={next.ticketUrl} target="_blank" rel="noopener noreferrer">
+              Save my seat <span aria-hidden="true">↗</span>
+            </a>
+          </>
+        )}
       </div>
     );
   }
@@ -78,9 +96,9 @@ export function JoinForm() {
   return (
     <form className="join__form" onSubmit={onSubmit} noValidate>
       <div className="field">
-        <label htmlFor="first-name">First name</label>
+        <label htmlFor={`${id}name`}>First name</label>
         <input
-          id="first-name"
+          id={`${id}name`}
           name="first_name"
           type="text"
           autoComplete="given-name"
@@ -90,9 +108,9 @@ export function JoinForm() {
         />
       </div>
       <div className="field">
-        <label htmlFor="email">Email</label>
+        <label htmlFor={`${id}email`}>Email</label>
         <input
-          id="email"
+          id={`${id}email`}
           name="email"
           type="email"
           autoComplete="email"
@@ -103,15 +121,15 @@ export function JoinForm() {
       </div>
       {/* Honeypot: hidden from people, catches bots */}
       <div className="hp" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${id}website`}>Website</label>
+        <input id={`${id}website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="consent">
         <input type="checkbox" name="consent" required />
         <span>I&apos;d like to receive updates from Uke. I can unsubscribe at any time.</span>
       </label>
       <button type="submit" className="btn btn--butter btn--wide" disabled={sending}>
-        Join Uke
+        {button}
       </button>
       <p className={`join__status${status?.error ? " is-error" : ""}`} role="status" aria-live="polite">
         {status?.msg}

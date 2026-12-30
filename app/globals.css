@@ -742,6 +742,8 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); position: relative; }
 .join__done p { margin: 0 auto .8rem; max-width: 34ch; }
 .join__done .join__welcome { font-family: var(--serif); font-size: 2rem; line-height: 1.1; overflow-wrap: anywhere; }
 
+.join__done .btn { margin-top: .4rem; }
+
 /* ---------- Footer: brand + columns, faded wordmark, bottom bar ---------- */
 .footer {
   background: var(--aubergine);
