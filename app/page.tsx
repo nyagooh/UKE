@@ -1,5 +1,6 @@
 import { Events } from "@/components/Events";
 import { JoinForm } from "@/components/JoinForm";
+import { JoinPopup } from "@/components/JoinPopup";
 import { Logo } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { Pic } from "@/components/Pic";
@@ -101,6 +102,7 @@ export default function Home() {
       />
       <Nav />
       <Reveal />
+      <JoinPopup />
 
       <main id="top">
         {/* ============ COVER ============ */}
